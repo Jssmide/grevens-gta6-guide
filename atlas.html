@@ -77,7 +77,7 @@ html,body{height:100%;overflow:hidden}#viewport{position:fixed;inset:0;height:10
 .atlasTrack span{display:block;height:100%;background:#c05696;border-radius:20px}
 .atlasCheckRow{display:flex;gap:11px;align-items:center;color:#253043;font-size:12px;padding:10px 0;border-bottom:1px solid #edf0f4}
 .atlasCheckRow input{accent-color:#c05696;width:19px;height:19px}
-</style></head><body>
+#findPanel .atlasHD{display:none!important}#findPanel.showHd .atlasHD{display:block!important}</style></head><body>
 <header><h1>🎮 GREVEN'S <strong>LEONIDA ATLAS</strong></h1>
 <p>Visa Rockstars officiella högupplösta karta direkt på iPhone. Du väljer bilden en gång; den sparas lokalt i din webbläsare, inte på vår server.</p>
 <div class="actions">
@@ -247,7 +247,7 @@ function updateFindList(){
 el('newPin').onclick=()=>{if(!w){warn('Choose your Leonida map image first');return}addPin=!addPin;el('newPin').classList.toggle('selected',addPin);el('status').textContent=addPin?'Tap once on the map where your finding is.':'Pin mode cancelled.'};
 el('pinToggle').onclick=()=>{showPins=!showPins;el('pinToggle').classList.toggle('selected',showPins);renderPins()};
 el('closeFind').onclick=()=>{el('findPanel').hidden=true};el('searchChapter').onchange=updateFindList;el('searchSpoilers').onchange=updateFindList;
-el('findToggle').onclick=()=>{const p=el('findPanel');p.hidden=!p.hidden;if(!p.hidden)updateFindList()};
+el('findToggle').onclick=()=>{const p=el('findPanel');p.classList.remove('showHd');p.hidden=!p.hidden;if(!p.hidden)updateFindList()};
 el('findQuery').oninput=updateFindList;el('findCategory').onchange=updateFindList;
 el('pinCancel').onclick=()=>{pending=null;el('pinEditor').hidden=true};
 el('pinSave').onclick=()=>{if(!pending)return;const name=el('pinName').value.trim();if(!name){warn('Enter a name for the finding');return}const category=el('pinCategory').value,notes=el('pinNotes').value.trim(),p={id:'pin-'+Date.now(),x:pending.x,y:pending.y,name,category,notes,source:readDraft()?.source||'',chapter:readDraft()?.chapter||0};storePins([...getPins(),p]);try{localStorage.removeItem(DRAFT_KEY)}catch(e){}pending=null;el('pinEditor').hidden=true;renderPins();selectPin(p.id);updateFindList()};
@@ -296,7 +296,7 @@ async function importMap(file){
 el('file').addEventListener('change',e=>{const file=e.target.files?.[0];if(file)importMap(file);e.target.value=''});
 
 const PRINT_ZIP='https://media-rockstargames-com.akamaized.net/VI/downloads/artwork_wallpapers/Leonida_Map_Poster_Printable.zip';
-el('hdOpen').onclick=()=>{el('findPanel').hidden=false;el('findPanel').scrollTop=0;el('findQuery').value='';updateFindList();el('hdStatus').textContent='HD-kartan har 5775 × 7900 bildpunkter jämfört med 2805 × 3840.'};
+el('hdOpen').onclick=()=>{el('findPanel').hidden=false;el('findPanel').classList.add('showHd');el('findPanel').scrollTop=0;el('findQuery').value='';updateFindList();el('hdStatus').textContent='HD-kartan har 5775 × 7900 bildpunkter jämfört med 2805 × 3840.'};
 el('hdAuto').onclick=async()=>{
  const status=el('hdStatus'),button=el('hdAuto');button.disabled=true;status.textContent='Hämtar Rockstars HD-karta (~45 MB). Detta kan förbruka mobildata…';
  try{const r=await fetch(PRINT_ZIP,{mode:'cors'});if(!r.ok)throw Error('Nedladdningen svarade '+r.status);
