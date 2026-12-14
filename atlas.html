@@ -68,6 +68,15 @@ html,body{height:100%;overflow:hidden}#viewport{position:fixed;inset:0;height:10
 #findPanel .atlasHD p{color:#536072}
 #findPanel .atlasHD strong{color:#8f4e23}
 #findPanel #findQuery,#findPanel #findCategory{background:#fff;color:#1b2633;border-color:#d1d6df}
+
+.atlasChecklist{background:#fff;border:1px solid #e0e4eb;border-radius:13px;padding:12px;margin:12px 0;max-height:52dvh;overflow:auto}
+.atlasChecklist[hidden]{display:none}
+.atlasCheckHead{display:flex;align-items:center;justify-content:space-between;gap:8px;color:#212a37}
+.atlasCheckHead strong{font-size:13px}.atlasCheckHead button{padding:7px 10px;font-size:12px;border:0;background:#e8ebf0;color:#273344}
+.atlasTrack{height:8px;background:#e1e6ed;border-radius:20px;overflow:hidden;margin:12px 0}
+.atlasTrack span{display:block;height:100%;background:#c05696;border-radius:20px}
+.atlasCheckRow{display:flex;gap:11px;align-items:center;color:#253043;font-size:12px;padding:10px 0;border-bottom:1px solid #edf0f4}
+.atlasCheckRow input{accent-color:#c05696;width:19px;height:19px}
 </style></head><body>
 <header><h1>🎮 GREVEN'S <strong>LEONIDA ATLAS</strong></h1>
 <p>Visa Rockstars officiella högupplösta karta direkt på iPhone. Du väljer bilden en gång; den sparas lokalt i din webbläsare, inte på vår server.</p>
@@ -77,7 +86,7 @@ html,body{height:100%;overflow:hidden}#viewport{position:fixed;inset:0;height:10
 <a class="btn" href="https://www.rockstargames.com/VI/media" target="_blank" rel="noopener">Rockstar – hämta kartan ↗</a>
 <button type="button" id="clear">Ta bort sparad bild</button>
 </div>
-<div class="tools2"><button type="button" id="findToggle">🗺️ Utforska</button><button type="button" id="newPin">📍 Min nål</button><button type="button" id="pinToggle">⭐ Nålar av/på</button></div><div id="findPanel" hidden><div class="panelHead"><strong>Find anything in Leonida</strong><button type="button" id="closeFind">✕</button></div><div class="searchbox"><input id="findQuery" type="search" placeholder="bil, car, pistol, gun, cash, bunker…"><select id="findCategory" style="background:#132d3e;color:white;border-radius:9px;border:1px solid #4b6878"><option value="all">All types</option><option value="weapon">Weapons</option><option value="car">Vehicles</option><option value="money">Money</option><option value="secret">Secrets</option><option value="place">Places</option><option value="code">Codes / Cheats</option></select></div><div class="searchOptions"><label>Chapter <select id="searchChapter"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">After story</option></select></label><label><input id="searchSpoilers" type="checkbox" checked> Hide later chapter guides</label></div><div class="atlasHD"><strong>🔍 HD-ZOOM · Rockstar original</strong><p>Din vanliga karta är 2805 × 3840 px. Rockstars print-map är 5775 × 7900 px och ger ungefär dubbelt så fin detalj per riktning. Ladda ZIP-filen och välj den direkt här – appen packar upp JPG automatiskt.</p><div class="atlasHDrow"><button id="hdAuto" type="button">⚡ Försök ladda HD direkt</button><a href="https://media-rockstargames-com.akamaized.net/VI/downloads/artwork_wallpapers/Leonida_Map_Poster_Printable.zip" target="_blank" rel="noopener">⬇ Hämta HD-kartan från Rockstar</a><label for="file">📂 Välj HD-ZIP/JPG</label></div><p id="hdStatus">HD-version är valfri. Dina egna kartnålar och fynd påverkas inte.</p></div><div id="atlasQuickNav" class="atlasQuickNav"></div><div id="atlasBrowse" class="atlasBrowse"></div><div id="findCount"></div><div id="searchResults"></div></div><div id="status">Söker efter tidigare sparad karta…</div><div id="notice"></div>
+<div class="tools2"><button type="button" id="findToggle">🗺️ Utforska</button><button type="button" id="newPin">📍 Min nål</button><button type="button" id="pinToggle">⭐ Nålar av/på</button></div><div id="findPanel" hidden><div class="panelHead"><strong>Find anything in Leonida</strong><button type="button" id="closeFind">✕</button></div><div class="searchbox"><input id="findQuery" type="search" placeholder="bil, car, pistol, gun, cash, bunker…"><select id="findCategory" style="background:#132d3e;color:white;border-radius:9px;border:1px solid #4b6878"><option value="all">All types</option><option value="weapon">Weapons</option><option value="car">Vehicles</option><option value="money">Money</option><option value="secret">Secrets</option><option value="place">Places</option><option value="code">Codes / Cheats</option></select></div><div class="searchOptions"><label>Chapter <select id="searchChapter"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">After story</option></select></label><label><input id="searchSpoilers" type="checkbox" checked> Hide later chapter guides</label></div><div class="atlasHD"><strong>🔍 HD-ZOOM · Rockstar original</strong><p>Din vanliga karta är 2805 × 3840 px. Rockstars print-map är 5775 × 7900 px och ger ungefär dubbelt så fin detalj per riktning. Ladda ZIP-filen och välj den direkt här – appen packar upp JPG automatiskt.</p><div class="atlasHDrow"><button id="hdAuto" type="button">⚡ Försök ladda HD direkt</button><a href="https://media-rockstargames-com.akamaized.net/VI/downloads/artwork_wallpapers/Leonida_Map_Poster_Printable.zip" target="_blank" rel="noopener">⬇ Hämta HD-kartan från Rockstar</a><label for="file">📂 Välj HD-ZIP/JPG</label></div><p id="hdStatus">HD-version är valfri. Dina egna kartnålar och fynd påverkas inte.</p></div><div id="atlasChecklist" class="atlasChecklist" hidden></div><div id="atlasQuickNav" class="atlasQuickNav"></div><div id="atlasBrowse" class="atlasBrowse"></div><div id="findCount"></div><div id="searchResults"></div></div><div id="status">Söker efter tidigare sparad karta…</div><div id="notice"></div>
 </header>
 <div id="viewport">
 <img id="mapImage" alt="Fullständig officiell Leonida-karta" style="display:none"><div id="pinLayer"></div>
@@ -187,12 +196,30 @@ function renderBrowse(){
  const doneCount=Object.values(doneMap()).filter(Boolean).length;
  const check=document.createElement('button');check.type='button';check.className='atlasBrowseItem atlasChecklist';
  check.innerHTML='<span class="atlasBrowseIcon">✅</span><strong>My checklist</strong><small>'+doneCount+' completed</small>';
- check.onclick=()=>{el('findQuery').value='';el('findCategory').value='all';updateFindList();el('searchResults').scrollIntoView({behavior:'smooth',block:'start'})};
+ check.onclick=()=>{el('atlasChecklist').hidden=false;renderChecklist();el('atlasChecklist').scrollIntoView({behavior:'smooth',block:'start'})};
  host.appendChild(check);
 }
 
+function renderChecklist(){
+ const box=el('atlasChecklist'),chapter=Number(el('searchChapter').value),hide=el('searchSpoilers').checked;
+ const records=GUIDE_ITEMS.filter(g=>!hide||!g.chapter||Number(g.chapter)<=chapter),done=doneMap();
+ const count=records.filter(g=>done[g.id]).length;
+ box.replaceChildren();
+ const heading=document.createElement('div');heading.className='atlasCheckHead';
+ const title=document.createElement('strong');title.textContent='Missables & findings checklist · '+count+'/'+records.length;
+ const close=document.createElement('button');close.type='button';close.textContent='✕ Close';close.onclick=()=>{box.hidden=true};
+ heading.append(title,close);box.appendChild(heading);
+ const track=document.createElement('div');track.className='atlasTrack';const progress=document.createElement('span');progress.style.width=(records.length?100*count/records.length:0)+'%';track.append(progress);box.appendChild(track);
+ for(const g of records){
+  const row=document.createElement('label');row.className='atlasCheckRow';
+  const ck=document.createElement('input');ck.type='checkbox';ck.checked=!!done[g.id];ck.onchange=()=>{toggleDone(g.id);renderChecklist()};
+  const text=document.createElement('span');text.textContent=g.name;
+  row.append(ck,text);box.append(row);
+ }
+}
 function updateFindList(){
  const query=el('findQuery').value.trim(),category=el('findCategory').value;
+ if(!el('atlasChecklist').hidden)renderChecklist();
  const chapter=Number(el('searchChapter').value),hide=el('searchSpoilers').checked;
  const own=getPins().filter(p=>(category==='all'||p.category===category)&&pinMatches(p,query)).map(p=>({...p,isOwn:true}));
  const guides=GUIDE_ITEMS.filter(g=>(category==='all'||guideType(g)===category)&&(!hide||!g.chapter||Number(g.chapter)<=chapter)&&matchesGuide(g,query)).map(g=>({...g,isOwn:false}));
