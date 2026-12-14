@@ -42,7 +42,33 @@ input[type=file]{position:absolute;width:1px;height:1px;opacity:0;overflow:hidde
 #searchResults{margin-top:6px;max-height:150px;overflow:auto}
 #searchResults button{width:100%;text-align:left;margin:3px 0}
 #findCount{font-size:11px;color:#ffd09b;margin:7px 0}
-html,body{height:100%;overflow:hidden}#viewport{position:fixed;inset:0;height:100dvh;min-height:0}header{position:fixed;top:0;left:0;right:0;z-index:12;padding:calc(9px + env(safe-area-inset-top)) 10px 4px;background:linear-gradient(#081624eF,#081624b9,transparent)}header h1{font-size:18px;margin:0}header>p,header>.actions,header>#status,header>#notice{display:none!important}.tools2{position:fixed;left:8px;right:8px;bottom:calc(9px + env(safe-area-inset-bottom));z-index:14;display:flex;gap:7px;flex-wrap:nowrap}.tools2 button{flex:1;font-size:12px;white-space:nowrap;padding:12px 5px;background:#152d40ed}.tools2 button:first-child{background:#f3be79;color:#142434;font-weight:850}#findPanel,#foundPanel,#pinEditor{position:fixed;left:0;right:0;bottom:0;max-height:84dvh;overflow:auto;z-index:25;border:1px solid #456273;background:#102838fa;box-shadow:0 -12px 40px #000a;border-radius:22px 22px 0 0;padding:15px 14px calc(18px + env(safe-area-inset-bottom))}#findPanel[hidden],#foundPanel[hidden],#pinEditor[hidden]{display:none!important}#findPanel .panelHead{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}#findPanel .panelHead strong{font-size:19px}#findPanel .searchOptions{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:12px 0;font-size:12px;color:#cadbe6}#findPanel .searchOptions select{padding:7px;border-radius:9px;background:#1b394a;color:white}#searchResults{max-height:none;overflow:visible}#searchResults button{display:block;text-align:left;width:100%;padding:12px;border-radius:11px;border:1px solid #426071;background:#16364a;margin:7px 0}#searchResults button strong{display:block;font-size:14px}#searchResults button small{color:#e5c08e}#searchResults button p{font-size:12px;color:#cbdae3;margin:5px 0}#help{display:none}.zooms{z-index:8;top:31%}@media(min-width:750px){#findPanel,#foundPanel,#pinEditor{left:12px;right:auto;width:min(480px,95vw);bottom:12px;border-radius:20px}}.atlasHD{padding:11px;border-radius:12px;border:1px solid #6b5b3f;background:#172b38;margin:9px 0}.atlasHD strong{font-size:13px;color:#ffd39a}.atlasHD p{font-size:11px;color:#c3d5df;line-height:1.5;margin:8px 0}.atlasHDrow{display:flex;flex-wrap:wrap;gap:7px}.atlasHDrow a,.atlasHDrow label{color:#17212b;background:#f2bf7d;padding:9px 10px;font-size:12px;font-weight:750;border-radius:9px;text-decoration:none;cursor:pointer}.atlasHDrow button{font-size:12px;padding:9px;background:#f3be79;color:#122535;font-weight:800}.atlasHDrow label{background:#244458;color:#fff;border:1px solid #6c8591}#hdStatus{color:#f9ca8d}</style></head><body>
+html,body{height:100%;overflow:hidden}#viewport{position:fixed;inset:0;height:100dvh;min-height:0}header{position:fixed;top:0;left:0;right:0;z-index:12;padding:calc(9px + env(safe-area-inset-top)) 10px 4px;background:linear-gradient(#081624eF,#081624b9,transparent)}header h1{font-size:18px;margin:0}header>p,header>.actions,header>#status,header>#notice{display:none!important}.tools2{position:fixed;left:8px;right:8px;bottom:calc(9px + env(safe-area-inset-bottom));z-index:14;display:flex;gap:7px;flex-wrap:nowrap}.tools2 button{flex:1;font-size:12px;white-space:nowrap;padding:12px 5px;background:#152d40ed}.tools2 button:first-child{background:#f3be79;color:#142434;font-weight:850}#findPanel,#foundPanel,#pinEditor{position:fixed;left:0;right:0;bottom:0;max-height:84dvh;overflow:auto;z-index:25;border:1px solid #456273;background:#102838fa;box-shadow:0 -12px 40px #000a;border-radius:22px 22px 0 0;padding:15px 14px calc(18px + env(safe-area-inset-bottom))}#findPanel[hidden],#foundPanel[hidden],#pinEditor[hidden]{display:none!important}#findPanel .panelHead{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}#findPanel .panelHead strong{font-size:19px}#findPanel .searchOptions{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:12px 0;font-size:12px;color:#cadbe6}#findPanel .searchOptions select{padding:7px;border-radius:9px;background:#1b394a;color:white}#searchResults{max-height:none;overflow:visible}#searchResults button{display:block;text-align:left;width:100%;padding:12px;border-radius:11px;border:1px solid #426071;background:#16364a;margin:7px 0}#searchResults button strong{display:block;font-size:14px}#searchResults button small{color:#e5c08e}#searchResults button p{font-size:12px;color:#cbdae3;margin:5px 0}#help{display:none}.zooms{z-index:8;top:31%}@media(min-width:750px){#findPanel,#foundPanel,#pinEditor{left:12px;right:auto;width:min(480px,95vw);bottom:12px;border-radius:20px}}.atlasHD{padding:11px;border-radius:12px;border:1px solid #6b5b3f;background:#172b38;margin:9px 0}.atlasHD strong{font-size:13px;color:#ffd39a}.atlasHD p{font-size:11px;color:#c3d5df;line-height:1.5;margin:8px 0}.atlasHDrow{display:flex;flex-wrap:wrap;gap:7px}.atlasHDrow a,.atlasHDrow label{color:#17212b;background:#f2bf7d;padding:9px 10px;font-size:12px;font-weight:750;border-radius:9px;text-decoration:none;cursor:pointer}.atlasHDrow button{font-size:12px;padding:9px;background:#f3be79;color:#122535;font-weight:800}.atlasHDrow label{background:#244458;color:#fff;border:1px solid #6c8591}#hdStatus{color:#f9ca8d}
+.atlasQuickNav{font-size:12px;color:#cfdae5;margin:12px 0 6px}
+.atlasBrowse{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:12px 0}
+.atlasBrowseItem{min-height:110px;text-align:left;background:linear-gradient(130deg,#d2b4f7,#ffa5cf);color:#242337;border:0;border-radius:15px;padding:13px;display:flex;flex-direction:column;justify-content:space-between}
+.atlasBrowseItem:nth-child(2){background:linear-gradient(130deg,#a5d6fa,#8ecbf4)}
+.atlasBrowseItem:nth-child(3){background:linear-gradient(130deg,#c4ebaf,#9bddbd)}
+.atlasBrowseItem:nth-child(4){background:linear-gradient(130deg,#fbd18d,#ffa6a1)}
+.atlasBrowseItem:nth-child(5){background:linear-gradient(130deg,#eac4fc,#b1b8fc)}
+.atlasBrowseItem:nth-child(6){background:linear-gradient(130deg,#b8e4ed,#80bfb4)}
+.atlasBrowseItem:nth-child(7){background:linear-gradient(130deg,#d8dfe6,#bdcbd6)}
+.atlasBrowseItem strong{font-size:14px}.atlasBrowseItem small{font-size:11px;color:#3c3b4b}
+.atlasBrowseIcon{font-size:25px}.atlasResult{font-size:13px}
+.atlasResult strong{font-size:15px}.atlasResult small{display:block;color:#ffca91;margin:4px 0}
+.atlasDetailType{color:#f7c187;font-size:12px;font-weight:750}
+#findPanel{background:#f8f8fb;color:#171c28}
+#findPanel .panelHead strong{color:#192139}
+#findPanel .searchOptions{color:#323a48}
+#findPanel #findCount,#findPanel .atlasQuickNav{color:#536075}
+#findPanel #searchResults button{background:#fff;border:1px solid #e1e4eb;color:#172131}
+#findPanel #searchResults button p{color:#586577}
+#findPanel #searchResults button small{color:#9e4c85}
+#findPanel #closeFind{background:#eef0f4;color:#182132;border:0}
+#findPanel .atlasHD{background:#edf0f7;color:#273447;border-color:#d6dbe4}
+#findPanel .atlasHD p{color:#536072}
+#findPanel .atlasHD strong{color:#8f4e23}
+#findPanel #findQuery,#findPanel #findCategory{background:#fff;color:#1b2633;border-color:#d1d6df}
+</style></head><body>
 <header><h1>🎮 GREVEN'S <strong>LEONIDA ATLAS</strong></h1>
 <p>Visa Rockstars officiella högupplösta karta direkt på iPhone. Du väljer bilden en gång; den sparas lokalt i din webbläsare, inte på vår server.</p>
 <div class="actions">
@@ -51,14 +77,14 @@ html,body{height:100%;overflow:hidden}#viewport{position:fixed;inset:0;height:10
 <a class="btn" href="https://www.rockstargames.com/VI/media" target="_blank" rel="noopener">Rockstar – hämta kartan ↗</a>
 <button type="button" id="clear">Ta bort sparad bild</button>
 </div>
-<div class="tools2"><button type="button" id="findToggle">🔎 Sök allt</button><button type="button" id="newPin">📍 Markera fynd</button><button type="button" id="pinToggle">⭐ Nålar av/på</button></div><div id="findPanel" hidden><div class="panelHead"><strong>Search / Sök hela guiden</strong><button type="button" id="closeFind">✕</button></div><div class="searchbox"><input id="findQuery" type="search" placeholder="bil, car, pistol, gun, cash, bunker…"><select id="findCategory" style="background:#132d3e;color:white;border-radius:9px;border:1px solid #4b6878"><option value="all">All types</option><option value="weapon">Weapons</option><option value="car">Vehicles</option><option value="money">Money</option><option value="secret">Secrets</option><option value="place">Places</option><option value="code">Codes / Cheats</option></select></div><div class="searchOptions"><label>Chapter <select id="searchChapter"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">After story</option></select></label><label><input id="searchSpoilers" type="checkbox" checked> Hide later chapter guides</label></div><div class="atlasHD"><strong>🔍 HD-ZOOM · Rockstar original</strong><p>Din vanliga karta är 2805 × 3840 px. Rockstars print-map är 5775 × 7900 px och ger ungefär dubbelt så fin detalj per riktning. Ladda ZIP-filen och välj den direkt här – appen packar upp JPG automatiskt.</p><div class="atlasHDrow"><button id="hdAuto" type="button">⚡ Försök ladda HD direkt</button><a href="https://media-rockstargames-com.akamaized.net/VI/downloads/artwork_wallpapers/Leonida_Map_Poster_Printable.zip" target="_blank" rel="noopener">⬇ Hämta HD-kartan från Rockstar</a><label for="file">📂 Välj HD-ZIP/JPG</label></div><p id="hdStatus">HD-version är valfri. Dina egna kartnålar och fynd påverkas inte.</p></div><div id="findCount"></div><div id="searchResults"></div></div><div id="status">Söker efter tidigare sparad karta…</div><div id="notice"></div>
+<div class="tools2"><button type="button" id="findToggle">🗺️ Utforska</button><button type="button" id="newPin">📍 Min nål</button><button type="button" id="pinToggle">⭐ Nålar av/på</button></div><div id="findPanel" hidden><div class="panelHead"><strong>Find anything in Leonida</strong><button type="button" id="closeFind">✕</button></div><div class="searchbox"><input id="findQuery" type="search" placeholder="bil, car, pistol, gun, cash, bunker…"><select id="findCategory" style="background:#132d3e;color:white;border-radius:9px;border:1px solid #4b6878"><option value="all">All types</option><option value="weapon">Weapons</option><option value="car">Vehicles</option><option value="money">Money</option><option value="secret">Secrets</option><option value="place">Places</option><option value="code">Codes / Cheats</option></select></div><div class="searchOptions"><label>Chapter <select id="searchChapter"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">After story</option></select></label><label><input id="searchSpoilers" type="checkbox" checked> Hide later chapter guides</label></div><div class="atlasHD"><strong>🔍 HD-ZOOM · Rockstar original</strong><p>Din vanliga karta är 2805 × 3840 px. Rockstars print-map är 5775 × 7900 px och ger ungefär dubbelt så fin detalj per riktning. Ladda ZIP-filen och välj den direkt här – appen packar upp JPG automatiskt.</p><div class="atlasHDrow"><button id="hdAuto" type="button">⚡ Försök ladda HD direkt</button><a href="https://media-rockstargames-com.akamaized.net/VI/downloads/artwork_wallpapers/Leonida_Map_Poster_Printable.zip" target="_blank" rel="noopener">⬇ Hämta HD-kartan från Rockstar</a><label for="file">📂 Välj HD-ZIP/JPG</label></div><p id="hdStatus">HD-version är valfri. Dina egna kartnålar och fynd påverkas inte.</p></div><div id="atlasQuickNav" class="atlasQuickNav"></div><div id="atlasBrowse" class="atlasBrowse"></div><div id="findCount"></div><div id="searchResults"></div></div><div id="status">Söker efter tidigare sparad karta…</div><div id="notice"></div>
 </header>
 <div id="viewport">
 <img id="mapImage" alt="Fullständig officiell Leonida-karta" style="display:none"><div id="pinLayer"></div>
 <div id="empty"><div><b>Hela Leonida – en enda karta</b><p>Jag har lagt in automatisk hämtning från Rockstar. Om den inte laddar kan du fortfarande välja din JPG-bild.</p><label for="file" style="background:#f3be79;color:#172434;font-weight:800;border-radius:10px;padding:12px;display:inline-block">Välj kartbild</label></div></div>
 <div class="zooms"><button id="plus" type="button">+</button><button id="minus" type="button">−</button><button id="reset" type="button">⤢</button><button id="hdOpen" type="button" style="font-size:12px;color:#ffd399" aria-label="Högupplöst karta">HD</button></div></div>
-<div id="pinEditor" hidden><strong>Save finding on map</strong><label>Name<input id="pinName" maxlength="90" placeholder="e.g. Secret gun / rare car"></label><label>Category<select id="pinCategory"><option value="weapon">🔫 Weapon</option><option value="car">🚗 Vehicle</option><option value="money">💰 Money</option><option value="secret">🗝️ Secret</option><option value="place">📍 Place</option></select></label><label>Notes<textarea id="pinNotes" maxlength="500" placeholder="How to find it / mission / instructions"></textarea></label><div class="actions"><button type="button" id="pinSave" class="primary">Save pin</button><button type="button" id="pinCancel">Cancel</button></div></div><div id="foundPanel" hidden><h2>My findings</h2><div id="foundList"></div></div><div id="help"><strong>Karta från Rockstar · Engelska platsnamn</strong><p>Det här är själva kartbilden, inte vår tidigare communityrekonstruktion. Den har bättre originaldetalj, men är fortfarande en bild: den visar inte automatiskt var hemliga vapen ligger. Använd appens guider för sökbara fynd.</p><p>Obs! Din kartbild lagras bara i Safari på denna enhet. Om iPhone rensar webbplatsdata kan du behöva välja bilden igen.</p></div>
-<script src="atlas-data.js"></script><script>
+<div id="pinEditor" hidden><strong>Save finding on map</strong><label>Name<input id="pinName" maxlength="90" placeholder="e.g. Secret gun / rare car"></label><label>Category<select id="pinCategory"><option value="weapon">🔫 Weapon</option><option value="car">🚗 Vehicle</option><option value="money">💰 Money</option><option value="secret">🗝️ Secret</option><option value="place">📍 Place</option></select></label><label>Notes<textarea id="pinNotes" maxlength="500" placeholder="How to find it / mission / instructions"></textarea></label><div class="actions"><button type="button" id="pinSave" class="primary">Save pin</button><button type="button" id="pinCancel">Cancel</button></div></div><div id="foundPanel" hidden><h2>Guide & detaljer</h2><div id="foundList"></div></div><div id="help"><strong>Karta från Rockstar · Engelska platsnamn</strong><p>Det här är själva kartbilden, inte vår tidigare communityrekonstruktion. Den har bättre originaldetalj, men är fortfarande en bild: den visar inte automatiskt var hemliga vapen ligger. Använd appens guider för sökbara fynd.</p><p>Obs! Din kartbild lagras bara i Safari på denna enhet. Om iPhone rensar webbplatsdata kan du behöva välja bilden igen.</p></div>
+<script src="atlas-data.js"></script><script src="atlas-places.js"></script><script>
 (function(){
 "use strict";
 var doc=document, el=id=>doc.getElementById(id),vp=el("viewport"),img=el("mapImage"),empty=el("empty");
@@ -115,6 +141,12 @@ function selectPin(id){
  el('pinRemove').onclick=()=>{storePins(getPins().filter(x=>x.id!==id));el('foundPanel').hidden=true;renderPins();updateFindList()};
 }
 const GUIDE_ITEMS=Array.isArray(window.GREVEN_ATLAS_GUIDES)?window.GREVEN_ATLAS_GUIDES:[];
+const ATLAS_PLACES=Array.isArray(window.GREVEN_ATLAS_PLACES)?window.GREVEN_ATLAS_PLACES:[];
+const DONE_KEY='greven-atlas-completed-v1';
+function doneMap(){try{return JSON.parse(localStorage.getItem(DONE_KEY)||'{}')}catch(e){return {}}}
+function completed(id){return !!doneMap()[id]}
+function toggleDone(id){const map=doneMap();map[id]=!map[id];try{localStorage.setItem(DONE_KEY,JSON.stringify(map))}catch(e){}updateFindList();renderBrowse()}
+const BROWSE_CATEGORIES=[['car','🏎️','Legendary Cars'],['weapon','🔫','Weapons'],['money','💰','Money & Loot'],['secret','🗝️','Secrets'],['code','🎮','Cheats & Codes'],['place','🗺️','Places']];
 const guideTypes={Vapen:'weapon',Bilar:'car',Pengar:'money',Bank:'money',Hemligt:'secret',Tips:'place'};
 function guideType(g){return guideTypes[g.cat]||'place'}
 function matchesGuide(g,q){
@@ -125,28 +157,66 @@ function matchesGuide(g,q){
  return words.some(w=>[w,...(WORDS[w]||[]),...(syn[w]||[])].some(a=>text.includes(normalize(a))));
 }
 function showGuide(g){
- const target=el('foundList');el('foundPanel').hidden=false;
- target.innerHTML='<h2>'+escaped(g.name)+'</h2><p>'+escaped(g.info||'')+'</p>'+(g.steps?.length?'<ol>'+g.steps.map(s=>'<li>'+escaped(s)+'</li>').join('')+'</ol>':'')+'<p class="note">Ingen verifierad exakt position på denna kartbild. Markera själv när du vet platsen.</p><div class="actions"><button type="button" id="placeGuide">📍 Mark on map</button>'+(g.source?'<a href="'+escaped(g.source)+'" target="_blank" rel="noopener">Source ↗</a>':'')+'<button type="button" id="backGuide">Back</button></div>';
- el('placeGuide').onclick=()=>{try{localStorage.setItem(DRAFT_KEY,JSON.stringify({name:g.name,category:guideType(g),notes:[g.info,...(g.steps||[])].filter(Boolean).join('\n'),source:g.source||'',chapter:g.chapter||0}))}catch(e){}el('foundPanel').hidden=true;el('findPanel').hidden=true;applyDraft()};
+ const target=el('foundList'),isPlace=!!g.mapped===false&&g.license==='GTADB CC BY 4.0';
+ el('foundPanel').hidden=false;
+ const steps=(g.steps||[]).map(s=>'<li>'+escaped(s)+'</li>').join('');
+ const done=completed(g.id);
+ target.innerHTML='<div class="atlasDetailType">'+escaped(g.cat||'Guide')+' · '+(isPlace?'GTADB place':'GTA 6 field guide')+'</div><h2>'+escaped(g.name)+'</h2><p>'+escaped(g.info||g.area||'')+'</p>'+
+ (steps?'<h3>How to find / Så gör du</h3><ol>'+steps+'</ol>':'')+
+ '<p class="note">'+(isPlace?'Platsen finns i källkatalogen, men har ingen kalibrerad position på den officiella affischkartan.':'Ingen tillräckligt säker kartposition på Rockstars affisch är inlagd. Du kan själv markera en plats om du hittar den.')+'</p>'+
+ '<div class="actions"><button type="button" id="markDone">'+(done?'✅ Completed / Klar':'☐ Mark as found')+'</button><button type="button" id="placeGuide">📍 Mark on map</button>'+
+ (g.source?'<a href="'+escaped(g.source)+'" target="_blank" rel="noopener">Source ↗</a>':'')+'<button type="button" id="backGuide">Back</button></div>';
+ el('markDone').onclick=()=>{toggleDone(g.id);showGuide(g)};
+ el('placeGuide').onclick=()=>{
+  try{localStorage.setItem(DRAFT_KEY,JSON.stringify({name:g.name,category:isPlace?g.category:guideType(g),notes:[g.info||g.area,...(g.steps||[])].filter(Boolean).join('\n'),source:g.source||'',chapter:g.chapter||0}))}catch(e){}
+  el('foundPanel').hidden=true;el('findPanel').hidden=true;applyDraft();
+ };
  el('backGuide').onclick=()=>{el('foundPanel').hidden=true;el('findPanel').hidden=false};
 }
+function renderBrowse(){
+ const host=el('atlasBrowse'),q=el('findQuery').value.trim(),sel=el('findCategory').value;
+ host.replaceChildren();
+ if(q||sel!=='all'){host.style.display='none';return}host.style.display='grid';
+ for(const [type,emoji,title] of BROWSE_CATEGORIES){
+  const count=GUIDE_ITEMS.filter(g=>guideType(g)===type).length+ATLAS_PLACES.filter(p=>p.category===type).length+getPins().filter(p=>p.category===type).length;
+  const b=document.createElement('button');b.type='button';b.className='atlasBrowseItem';
+  b.innerHTML='<span class="atlasBrowseIcon">'+emoji+'</span><strong>'+title+'</strong><small>'+count+' entries</small>';
+  b.onclick=()=>{el('findCategory').value=type;updateFindList()};
+  host.appendChild(b);
+ }
+ const doneCount=Object.values(doneMap()).filter(Boolean).length;
+ const check=document.createElement('button');check.type='button';check.className='atlasBrowseItem atlasChecklist';
+ check.innerHTML='<span class="atlasBrowseIcon">✅</span><strong>My checklist</strong><small>'+doneCount+' completed</small>';
+ check.onclick=()=>{el('findQuery').value='';el('findCategory').value='all';updateFindList();el('searchResults').scrollIntoView({behavior:'smooth',block:'start'})};
+ host.appendChild(check);
+}
+
 function updateFindList(){
- const query=el('findQuery').value.trim(),category=el('findCategory').value,chapter=Number(el('searchChapter').value),hide=el('searchSpoilers').checked;
+ const query=el('findQuery').value.trim(),category=el('findCategory').value;
+ const chapter=Number(el('searchChapter').value),hide=el('searchSpoilers').checked;
  const own=getPins().filter(p=>(category==='all'||p.category===category)&&pinMatches(p,query)).map(p=>({...p,isOwn:true}));
  const guides=GUIDE_ITEMS.filter(g=>(category==='all'||guideType(g)===category)&&(!hide||!g.chapter||Number(g.chapter)<=chapter)&&matchesGuide(g,query)).map(g=>({...g,isOwn:false}));
- const items=[...own,...guides.sort((a,b)=>Number(b.id?.startsWith('new-'))-Number(a.id?.startsWith('new-')))],root=el('searchResults');root.replaceChildren();
+ const places=ATLAS_PLACES.filter(p=>(category==='all'||p.category===category)&&matchesGuide(p,query)).map(g=>({...g,isOwn:false}));
+ const sortedGuides=guides.sort((a,b)=>Number(b.id?.startsWith('new-'))-Number(a.id?.startsWith('new-')));
+ const items=[...own,...sortedGuides,...places],root=el('searchResults');
+ root.replaceChildren();
  const hidden=hide?GUIDE_ITEMS.filter(g=>g.chapter&&Number(g.chapter)>chapter&&matchesGuide(g,query)).length:0;
- el('findCount').textContent=items.length+' results · '+own.length+' saved map pins'+(hidden?' · '+hidden+' later chapter guides hidden':'');
+ el('findCount').textContent=items.length+' results · '+own.length+' personal pins · '+Object.values(doneMap()).filter(Boolean).length+' completed'+(hidden?' · '+hidden+' later chapter guides hidden':'');
+ renderBrowse();
+ const browseHint=el('atlasQuickNav');browseHint.textContent=query?'Search results for "'+query+'"':category==='all'?'Browse categories or choose any result below':'Filtered: '+category;
  for(const item of items){
-  const b=document.createElement('button');b.type='button';
+  const b=document.createElement('button');b.type='button';b.className='atlasResult';
   const title=document.createElement('strong');title.textContent=(ICON[item.category]||ICON[guideType(item)]||'📖')+' '+item.name;b.appendChild(title);
-  const small=document.createElement('small');small.textContent=item.isOwn?'📍 Your map pin':'Guide · location not verified';b.appendChild(small);
-  if(item.info){const p=document.createElement('p');p.textContent=item.info.slice(0,200);b.appendChild(p)}
+  const small=document.createElement('small');small.textContent=item.isOwn?'📍 Your map pin':item.license?'GTADB place · not pinned':'Guide · map position unconfirmed';
+  if(!item.isOwn&&completed(item.id))small.textContent='✅ Completed · '+small.textContent;
+  b.appendChild(small);
+  if(item.info||item.area){const p=document.createElement('p');p.textContent=(item.info||item.area).slice(0,145);b.appendChild(p)}
   b.onclick=()=>item.isOwn?(selectPin(item.id),focusPin(item)):showGuide(item);
   root.appendChild(b);
  }
- if(!items.length){const p=document.createElement('p');p.textContent=category==='code'?'No verified cheat codes in the database yet.':'No results yet. Search bil/car, pistol/gun or pengar/money.';root.appendChild(p)}
+ if(!items.length){const p=document.createElement('p');p.textContent=category==='code'?'No verified cheat codes in the database yet.':'No matches. Try car/bil, gun/pistol or money/pengar.';root.appendChild(p)}
 }
+
 el('newPin').onclick=()=>{if(!w){warn('Choose your Leonida map image first');return}addPin=!addPin;el('newPin').classList.toggle('selected',addPin);el('status').textContent=addPin?'Tap once on the map where your finding is.':'Pin mode cancelled.'};
 el('pinToggle').onclick=()=>{showPins=!showPins;el('pinToggle').classList.toggle('selected',showPins);renderPins()};
 el('closeFind').onclick=()=>{el('findPanel').hidden=true};el('searchChapter').onchange=updateFindList;el('searchSpoilers').onchange=updateFindList;
