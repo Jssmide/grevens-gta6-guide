@@ -252,6 +252,7 @@ function renderGallery(){
 }
 document.querySelectorAll('[data-library]').forEach(b=>b.onclick=()=>openLibrary(b.dataset.library));
 E('guideBtn').onclick=()=>openLibrary('Allt');
+E('officialBtn').onclick=()=>{window.location.href='atlas.html?v=7'};
 E('showAllPins').onclick=()=>{clearFocus();E('showAllPins').hidden=true;E('status').textContent='Alla nålar visas igen'};
 
 function renderMatches(items){
