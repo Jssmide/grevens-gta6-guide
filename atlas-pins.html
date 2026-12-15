@@ -115,17 +115,17 @@ function categoryIcon(p){const cat=p.cat||'';return ({Garage:'🚗',Vapenbutiker
 function guideType(g){return ({Bilar:'Garages',Vapen:'Gun Stores',Pengar:'Fences',Bank:'Fences',Hemligt:'Landmarks'})[g.cat]||'Landmarks'}
 function photoMarkup(p){
  const image=p.image&&/^https:\/\//.test(p.image)?'<img alt="'+encode(p.name)+'" loading="lazy" src="'+encode(p.image)+'" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'block\'"><span class="fallback" style="display:none">'+categoryIcon(p)+'</span>':'<span class="fallback">'+categoryIcon(p)+'</span>';
- return '<div class="photoBox">'+image+'<small>'+(p.image?'Bild från källa':'Illustration · fotografi kommer')+'</small></div>';
+ return '<div class="photoBox">'+image+'<small>'+encode(p.imageCaption||(p.image?'Guidebild':'Illustration – inte spelbild'))+'</small></div>';
 }
 function show(p){
  E('matches').classList.add('hidden');
  const done=!!doneMap()[p.id],isGuide=!!p.steps;
- const src=p.source?'<a target="_blank" rel="noopener" href="'+encode(p.source)+'">📷 Visa originalbild & källa ↗</a>':'';
+ const src=p.source?'<a target="_blank" rel="noopener" href="'+encode(p.source)+'">📖 Källa och fler bilder ↗</a>':'';const video=p.video?'<a target="_blank" rel="noopener" href="'+encode(p.video)+'">▶️ Videoguide ↗</a>':'';
  E('detailCard').innerHTML='<button class="closeBtn" id="closeDetails">✕</button>'+photoMarkup(p)+
  '<h2>'+encode(p.name)+'</h2><div class="note">'+encode(p.area||p.cat||p.level||'')+'</div><p>'+encode(p.info||p.desc||((p.name==='?'?'Okänd plats':englishCategory(p.cat))+' i '+(p.area||'Leonida')) )+'</p>'+
  (isGuide&&p.steps.length?'<h3>Så hittar du fyndet</h3><ol>'+p.steps.map(s=>'<li>'+encode(s)+'</li>').join('')+'</ol>':'')+
  (!isGuide?'<p>Den här platsen är markerad enligt GTADB:s community-karta. Vi har ännu inte detaljer för ett specifikt föremål här.</p>':'<p class="note">Guiden saknar verifierad exakt nål. Öppna källan för platsbild och exakt vägledning.</p>')+
- '<div class="locActions"><button type="button" id="markDone">'+(done?'✅ Klar':'☐ Markera hittad')+'</button>'+src+'</div>';
+ '<div class="locActions"><button type="button" id="markDone">'+(done?'✅ Klar':'☐ Markera hittad')+'</button>'+src+video+'</div>';
  E('closeDetails').onclick=()=>{E('detailCard').classList.add('hidden')};
  E('detailCard').classList.remove('hidden');
  E('markDone').onclick=()=>{toggleCompleted(p.id);show(p)};
