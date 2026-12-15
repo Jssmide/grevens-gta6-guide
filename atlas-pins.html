@@ -185,6 +185,7 @@ map.addEventListener("pointercancel",function(e){pointerList.delete(e.pointerId)
 map.addEventListener("wheel",function(e){e.preventDefault();var r=map.getBoundingClientRect();zoom(e.deltaY<0?1.2:1/1.2,e.clientX-r.left,e.clientY-r.top)},{passive:false});
 window.addEventListener("resize",fit);
 redrawCategories();E("detailCard").classList.add("hidden");fit();
+try{const guideId=new URLSearchParams(window.location.search).get('guide');const picked=guides.find(g=>g.id===guideId);if(picked)show(picked)}catch(e){}
 fetch("gtadb-pois.json").then(function(r){if(!r.ok)throw Error("platsdata");return r.json()}).then(function(j){records=j.items||[];drawPins();renderMatches(results())}).catch(function(){E("status").textContent="Kartbilder aktiva, platsmarkeringar saknas"});
 })();
 </script></body></html>
