@@ -107,7 +107,7 @@ html,body{height:100%;overflow:hidden}#viewport{position:fixed;inset:0;height:10
 #atlasSelected .actions{gap:5px}#atlasSelected .actions button{font-size:11px;padding:9px 10px}
 .tools2{gap:5px}.tools2 button{white-space:nowrap;font-size:11px;padding:11px 4px}
 @media(min-width:700px){#atlasGallery{left:10%;right:10%}#atlasGalleryGrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-</style></head><body>
+.atlasYoutubeLink{display:inline-flex;align-items:center;text-decoration:none;background:#d82626!important;color:#fff!important;padding:11px 12px;border-radius:11px;font-weight:800;font-size:12px}#atlasSelected .atlasYoutubeLink{font-size:11px;padding:9px 10px}</style></head><body>
 <header><h1>🎮 GREVEN'S <strong>LEONIDA ATLAS</strong></h1>
 <p>Visa Rockstars officiella högupplösta karta direkt på iPhone. Du väljer bilden en gång; den sparas lokalt i din webbläsare, inte på vår server.</p>
 <div class="actions">
@@ -311,6 +311,7 @@ function atlasGuideCard(g){
  const row=document.createElement('div');row.className='actions';
  const find=document.createElement('button');find.type='button';find.textContent='📍 Hitta på skarpa kartan';find.className='primary';find.onclick=()=>atlasFind(g);row.appendChild(find);
  const close=document.createElement('button');close.type='button';close.textContent='◀ Tillbaka till bilder';close.onclick=()=>atlasGallery(g.cat);row.appendChild(close);
+ if(g.video&&/^https:\/\/www\.youtube\.com\/watch\?v=[\w-]{11}$/.test(g.video)){const video=document.createElement('a');video.href=g.video;video.target='_blank';video.rel='noopener noreferrer';video.className='atlasYoutubeLink';video.textContent='▶ Se videoguide på YouTube';row.appendChild(video)}
  if(g.source){const source=document.createElement('a');source.href=g.source;source.target='_blank';source.rel='noopener';source.textContent='Guidekälla ↗';row.appendChild(source)}
  panel.appendChild(row);
 }
@@ -329,6 +330,7 @@ function atlasFind(g){
   try{localStorage.setItem(DRAFT_KEY,JSON.stringify({name:g.name,category:guideType(g),notes:[g.info,...(g.steps||[])].filter(Boolean).join('\n'),source:g.source||'',chapter:g.chapter||0,guideId:g.id}))}catch(e){}
   el('atlasSelected').hidden=true;applyDraft();
  };buttons.appendChild(manual);
+ if(g.video&&/^https:\/\/www\.youtube\.com\/watch\?v=[\w-]{11}$/.test(g.video)){const video=document.createElement('a');video.href=g.video;video.target='_blank';video.rel='noopener noreferrer';video.className='atlasYoutubeLink';video.textContent='▶ YouTube';buttons.appendChild(video)}
  const back=document.createElement('button');back.type='button';back.textContent='✕ Stäng';back.onclick=()=>{selectedGuide=null;section.hidden=true;renderPins()};buttons.appendChild(back);section.appendChild(buttons);
  if(w){fit();const own=getPins().find(p=>p.guideId===g.id||p.name===g.name);if(own){focusPin(own);known.textContent='✅ Din sparade nål på kartan';note.textContent='Den här nålen har du själv placerat. Alla andra är dolda.'}}
  renderPins();
