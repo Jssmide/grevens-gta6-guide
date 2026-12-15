@@ -34,7 +34,7 @@ header h1{font-size:16px;margin:0}header .sub{display:none}
 .tools{flex-wrap:wrap}.tools button{padding:7px 9px;font-size:12px}
 .overlay{display:none}
 </style></head>
-<body><header><h1>🗺️ GREVEN'S <span>LEONIDA</span> <small>FYNDSKARTA · v8</small></h1><div class="sub">50 kartlagda platser · Svenska / English · 30 extra guider</div><div class="search"><input id="query" type="search" placeholder="Search: bil, car, pistol, gun, garage…"><button id="find" type="button">Sök</button></div><div class="cats" id="cats"></div><div id="matches" class="hidden"></div><div class="tools"><span id="status">Startar kartan…</span><button id="add" type="button">+ Eget fynd</button><button id="guideBtn" type="button">📖 Alla guider</button></div><div class="error hidden" id="error"></div></header>
+<body><header><h1>🗺️ GREVEN'S <span>LEONIDA</span> <small>FYNDSKARTA · v8</small></h1><div class="sub">50 kartlagda platser · Svenska / English · 30 extra guider</div><div class="search"><input id="query" type="search" placeholder="Search: bil, car, pistol, gun, garage…"><button id="find" type="button">Sök</button></div><div class="cats" id="cats"></div><div id="matches" class="hidden"></div><div class="tools"><span id="status">Startar kartan…</span><button id="add" type="button">+ Eget fynd</button><button id="guideBtn" type="button">📖 Alla guider</button><button id="officialBtn" type="button">🛰️ Affischkartan</button></div><div class="error hidden" id="error"></div></header>
 <div id="map"><div id="plane"><div id="base"></div><div id="detail"></div><div id="pins"></div></div><div class="zoombox"><button id="plus" aria-label="Zooma in">＋</button><button id="minus" aria-label="Zooma ut">－</button><button id="reset" aria-label="Visa hela kartan">⤢</button></div><div class="overlay">Nyp med två fingrar • dra med ett finger • skarpa kartbilder laddas lokalt<br><span id="quality">Kartmotorn startar…</span></div></div>
 <div id="galleryPanel" class="galleryPanel hidden"></div><div id="detailCard"><h2>Tryck på en nål</h2><p>Kartmaterial © GTADB.ORG och bidragsgivare, CC BY 4.0. Communityrekonstruktion, inte Rockstars officiella karta.</p><a href="https://github.com/rolux/gtadb.org" target="_blank" rel="noopener">Licens och källa ↗</a></div>
 <script src="atlas-data.js"></script>
@@ -106,7 +106,7 @@ function drawMap(){visibleTiles(0,base);var z=targetLevel();if(z!==activeLevel){
 function all(){return records.concat(own())}
 function results(){var q=E("query").value.trim();return all().filter(function(p){return (q.trim()||mode==="All"||mode===englishCategory(p.cat))&&matching(p,q)})}
 function encode(t){return String(t||"").replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
-function drawPins(){pins.replaceChildren();var list=results(),taken=new Set(),shown=0;for(var n=0;n<list.length;n++){var p=list[n],u=p.x*10.24,v=p.y*10.24,sx=x+u*scale,sy=y+v*scale;if(sx<-45||sy<-45||sx>map.clientWidth+45||sy>map.clientHeight+45)continue;var k=Math.floor(sx/37)+"/"+Math.floor(sy/37);if(taken.has(k))continue;taken.add(k);var button=document.createElement("button");button.textContent=categoryIcon(p);button.title=p.name;button.style.left=u+"px";button.style.top=v+"px";button.style.transform="translate(-50%,-100%) scale("+(1/scale)+")";button.dataset.index=n;button.addEventListener("click",(function(item){return function(e){e.stopPropagation();show(item)}})(p));pins.appendChild(button);shown++}E("status").textContent=shown+" nålar synliga · "+records.length+" kända platser"}
+function drawPins(){pins.replaceChildren();var list=results(),taken=new Set(),shown=0;for(var n=0;n<list.length;n++){var p=list[n],u=p.x*10.24,v=p.y*10.24,sx=x+u*scale,sy=y+v*scale;if(sx<-45||sy<-45||sx>map.clientWidth+45||sy>map.clientHeight+45)continue;var k=Math.floor(sx/37)+"/"+Math.floor(sy/37);if(taken.has(k))continue;taken.add(k);var button=document.createElement("button");button.textContent=categoryIcon(p);button.title=p.name;button.style.left=u+"px";button.style.top=v+"px";button.style.transform="translate(-50%,-100%) scale("+(1/scale)+")";button.dataset.index=n;button.addEventListener("click",(function(item){return function(e){e.stopPropagation();show(item)}})(p));pins.appendChild(button);shown++}E("status").textContent=shown+" nålar synliga · "+records.length+" kartlagda platser"}
 const guides=Array.isArray(window.GREVEN_ATLAS_GUIDES)?window.GREVEN_ATLAS_GUIDES:[];
 const DONE_KEY='greven-atlas-completed-v1';
 function doneMap(){try{return JSON.parse(localStorage.getItem(DONE_KEY)||'{}')}catch(e){return {}}}
@@ -142,22 +142,36 @@ function drawGallery(){
  for(const p of list){const b=document.createElement('button');const name=document.createElement('strong');name.textContent=categoryIcon(p)+' '+p.name;const info=document.createElement('small');info.textContent=p.level||p.cat;b.append(name,info);b.onclick=()=>{g.classList.add('hidden');show(p)};root.appendChild(b)}
 }
 E('guideBtn').onclick=()=>{E('galleryPanel').classList.remove('hidden');drawGallery()};
+E('officialBtn').onclick=()=>{window.location.href='atlas.html?v=7'};
 
+function guideMatches(q){
+ const terms=tokens(q);if(!terms.length)return [];
+ const syn={bil:['car','vehicle','garage','bilar'],bilar:['car','vehicle','garage'],car:['bil','bilar','vehicle'],pistol:['gun','weapon','vapen'],gun:['vapen','pistol','weapon'],vapen:['gun','weapon'],pengar:['money','cash','bank'],money:['pengar','cash'],sniper:['sniper','rifle','prickskytte'],hemlig:['secret','hidden'],kod:['code','cheat'],koder:['code','cheat']};
+ return guides.filter(g=>(!g.chapter||g.chapter<=1)&&terms.some(t=>[t,...(syn[t]||[])].some(a=>norm([g.name,g.keywords,g.cat,g.info].join(' ')).includes(norm(a)))));
+}
 function renderMatches(items){
  const root=E("matches"),q=E("query").value.trim();
- if(!q&&!items.length){root.classList.add("hidden");return}
+ if(!q){root.classList.add("hidden");return}
+ const foundGuides=guideMatches(q);
+ const choices=[...items.slice(0,12).map(p=>({...p,kind:'place'})),...foundGuides.slice(0,12).map(p=>({...p,kind:'guide'}))];
  root.classList.remove("hidden");
- const showing=items.slice(0,12);
- root.innerHTML=items.length?'<div class="note">'+items.length+' matching locations · tap to zoom</div>'+showing.map((p,i)=>'<button type="button" class="match" data-hit="'+i+'">'+encode(p.name)+' <small>'+encode(englishCategory(p.cat))+'</small></button>').join(""):'<div class="note">No matching map locations. Try another word.</div>';
- root.querySelectorAll("[data-hit]").forEach(function(b){b.onclick=function(){var p=showing[Number(b.dataset.hit)];if(!p)return;scale=Math.max(scale,5);x=map.clientWidth/2-p.x*10.24*scale;y=map.clientHeight/2-p.y*10.24*scale;transform();drawMap();show(p)}});
+ root.innerHTML='<div class="note">'+choices.length+' sökresultat · kartsymbol = utplacerad plats</div>'+
+ (choices.length?choices.map((p,i)=>'<button type="button" class="match" data-hit="'+i+'">'+(p.kind==='place'?'📍':'📖')+' '+encode(p.name)+' <small>'+encode(p.area||p.cat||'')+'</small></button>').join(''):'<div class="note">Inga träffar. Prova pistol, car, money eller sniper.</div>');
+ root.querySelectorAll("[data-hit]").forEach(function(b){b.onclick=function(){const p=choices[Number(b.dataset.hit)];if(!p)return;if(p.kind==='place'){scale=Math.max(scale,5);x=map.clientWidth/2-p.x*10.24*scale;y=map.clientHeight/2-p.y*10.24*scale;transform();drawMap()}show(p)}});
+}
+function viewResults(){
+ const items=results(),guidesFound=guideMatches(E('query').value);
+ if(items.length){const p=items[0];scale=Math.max(scale,5);x=map.clientWidth/2-p.x*10.24*scale;y=map.clientHeight/2-p.y*10.24*scale;transform();drawMap();show(p)}
+ else if(guidesFound.length)show(guidesFound[0]);
+ else E("status").textContent="Inga träffar ännu";
+ renderMatches(items);
 }
 
-function viewResults(){var items=results();if(items.length){var p=items[0];scale=Math.max(scale,5);x=map.clientWidth/2-(p.x*10.24)*scale;y=map.clientHeight/2-(p.y*10.24)*scale;transform();drawMap();show(p);renderMatches(items)}else E("status").textContent="No matching locations yet – try another word"}
 function zoom(f,px,py){px=px==null?map.clientWidth/2:px;py=py==null?map.clientHeight/2:py;var old=scale;scale=Math.max(minScale,Math.min(maxScale,scale*f));var k=scale/old;x=px-(px-x)*k;y=py-(py-y)*k;transform();drawMap()}
 function fit(){minScale=Math.min(map.clientWidth,map.clientHeight)/1024;scale=minScale;x=(map.clientWidth-1024*scale)/2;y=(map.clientHeight-1024*scale)/2;transform();drawMap()}
 function redrawCategories(){E("cats").innerHTML=types.map(function(t){return '<button data-type="'+t+'" class="'+(mode===t?"active":"")+'">'+emoji[t]+' '+t+'</button>'}).join("")}
 E("cats").addEventListener("click",function(e){var b=e.target.closest("[data-type]");if(!b)return;mode=b.dataset.type;redrawCategories();drawPins();renderMatches(results())});
-E("query").addEventListener("input",function(){drawPins();var r=results();E("status").textContent=r.length+" matching locations";renderMatches(r)});
+E("query").addEventListener("input",function(){drawPins();var r=results();E("status").textContent=r.length+" kartnålar · "+guideMatches(E("query").value).length+" guider";renderMatches(r)});
 E("find").addEventListener("click",viewResults);
 E("query").addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();viewResults()}});
 E("plus").addEventListener("click",function(){zoom(1.6)});
