@@ -60,8 +60,8 @@ header h1{font-size:16px;margin:0}header .sub{display:none}
 .areaBanner{position:absolute;top:24%;left:10%;right:10%;z-index:14;background:#fff9e8f5;border:2px dashed #c9782a;border-radius:14px;padding:14px;color:#523414;font-size:13px;box-shadow:0 4px 18px #0005;text-align:center;pointer-events:none}
 .areaBanner[hidden]{display:none}
 @media(min-width:700px){.galleryPanel{left:10%!important;right:10%!important}.galleryPanel .galleryList{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.galleryList .galleryPhoto .galleryIcon{position:absolute;inset:0;height:100%;width:100%;z-index:0}.galleryList .galleryPhoto img{position:absolute;inset:0;height:100%;width:100%;z-index:1}.galleryList .galleryPhoto .imageTag{z-index:2}</style></head>
-<body><header><h1>🗺️ GREVEN'S <span>LEONIDA</span> <small>FYNDSKARTA · v8</small></h1><div class="sub">50 kartlagda platser · Svenska / English · 30 extra guider</div><div class="search"><input id="query" type="search" placeholder="Search: bil, car, pistol, gun, garage…"><button id="find" type="button">Sök</button></div><div class="cats" id="cats"></div><div id="matches" class="hidden"></div><div class="libraryNav"><button type="button" data-library="Bilar">🏎️ Bilar</button><button type="button" data-library="Vapen">🔫 Vapen</button><button type="button" data-library="Pengar">💰 Pengar</button><button type="button" data-library="Hemligt">🗝️ Hemligt</button></div><div class="tools"><span id="status">Startar kartan…</span><button id="add" type="button">+ Eget fynd</button><button id="guideBtn" type="button">📖 Alla guider</button><button id="officialBtn" type="button">🛰️ Affischkartan</button></div><div class="error hidden" id="error"></div></header>
+.galleryList .galleryPhoto .galleryIcon{position:absolute;inset:0;height:100%;width:100%;z-index:0}.galleryList .galleryPhoto img{position:absolute;inset:0;height:100%;width:100%;z-index:1}.galleryList .galleryPhoto .imageTag{z-index:2}#showAllPins:not([hidden]){background:#eebd83;color:#152436;font-weight:800}#showAllPins[hidden]{display:none}#pins button{z-index:2}#map{image-rendering:auto}#base img,#detail img{image-rendering:auto}</style></head>
+<body><header><h1>🗺️ GREVEN'S <span>LEONIDA</span> <small>FYNDSKARTA · v8</small></h1><div class="sub">50 kartlagda platser · Svenska / English · 30 extra guider</div><div class="search"><input id="query" type="search" placeholder="Search: bil, car, pistol, gun, garage…"><button id="find" type="button">Sök</button></div><div class="cats" id="cats"></div><div id="matches" class="hidden"></div><div class="libraryNav"><button type="button" data-library="Bilar">🏎️ Bilar</button><button type="button" data-library="Vapen">🔫 Vapen</button><button type="button" data-library="Pengar">💰 Pengar</button><button type="button" data-library="Hemligt">🗝️ Hemligt</button></div><div class="tools"><span id="status">Startar kartan…</span><button id="add" type="button">+ Eget fynd</button><button id="guideBtn" type="button">📖 Alla guider</button><button id="officialBtn" type="button">🛰️ Skarp karta</button><button id="showAllPins" type="button" hidden>↩ Visa alla nålar</button></div><div class="error hidden" id="error"></div></header>
 <div id="map"><div id="plane"><div id="base"></div><div id="detail"></div><div id="pins"></div></div><div class="zoombox"><button id="plus" aria-label="Zooma in">＋</button><button id="minus" aria-label="Zooma ut">－</button><button id="reset" aria-label="Visa hela kartan">⤢</button></div><div class="overlay">Nyp med två fingrar • dra med ett finger • skarpa kartbilder laddas lokalt<br><span id="quality">Kartmotorn startar…</span></div></div>
 <div id="areaBanner" class="areaBanner hidden" role="status"></div><div id="galleryPanel" class="galleryPanel hidden"></div><div id="detailCard"><h2>Tryck på en nål</h2><p>Kartmaterial © GTADB.ORG och bidragsgivare, CC BY 4.0. Communityrekonstruktion, inte Rockstars officiella karta.</p><a href="https://github.com/rolux/gtadb.org" target="_blank" rel="noopener">Licens och källa ↗</a></div>
 <script src="atlas-data.js"></script>
@@ -73,6 +73,9 @@ var map=E("map"),plane=E("plane"),base=E("base"),detail=E("detail"),pins=E("pins
 var ranges=[[[0,0],[2,3]],[[1,1],[5,6]],[[2,2],[10,12]],[[4,4],[20,25]],[[8,8],[41,51]],[[17,17],[83,103]],[[34,34],[167,206]]];
 var scale=1,x=0,y=0,minScale=0.35,maxScale=20,records=[],mode="All",add=false,activeLevel=-1,changed=false,pointerList=new Map(),gesture=null;
 var images=new Map();
+var focusedItem=null,focusedMarker=null,focusedApproximate=false;
+function clearFocus(){focusedItem=null;focusedMarker=null;focusedApproximate=false;E("areaBanner").hidden=true;drawPins()}
+
 var types=["All","Gun Stores","Garages","Fences","Airports","Gas Stations","Landmarks","My Pins"];
 var emoji={"All":"🌍","Gun Stores":"🔫","Garages":"🚗","Fences":"💰","Airports":"✈️","Gas Stations":"⛽","Landmarks":"📍","My Pins":"⭐"};
 
@@ -133,7 +136,7 @@ function drawMap(){visibleTiles(0,base);var z=targetLevel();if(z!==activeLevel){
 function all(){return records.concat(own())}
 function results(){var q=E("query").value.trim();return all().filter(function(p){return (q.trim()||mode==="All"||mode===englishCategory(p.cat))&&matching(p,q)})}
 function encode(t){return String(t||"").replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
-function drawPins(){pins.replaceChildren();var list=results(),taken=new Set(),shown=0;for(var n=0;n<list.length;n++){var p=list[n],u=p.x*10.24,v=p.y*10.24,sx=x+u*scale,sy=y+v*scale;if(sx<-45||sy<-45||sx>map.clientWidth+45||sy>map.clientHeight+45)continue;var k=Math.floor(sx/37)+"/"+Math.floor(sy/37);if(taken.has(k))continue;taken.add(k);var button=document.createElement("button");button.textContent=categoryIcon(p);button.title=p.name;button.style.left=u+"px";button.style.top=v+"px";button.style.transform="translate(-50%,-100%) scale("+(1/scale)+")";button.dataset.index=n;button.addEventListener("click",(function(item){return function(e){e.stopPropagation();show(item)}})(p));pins.appendChild(button);shown++}E("status").textContent=shown+" nålar synliga · "+records.length+" kartlagda platser"}
+function drawPins(){pins.replaceChildren();var list=focusedItem?(focusedMarker?[focusedMarker]:[]):results(),taken=new Set(),shown=0;for(var n=0;n<list.length;n++){var p=list[n],u=p.x*10.24,v=p.y*10.24,sx=x+u*scale,sy=y+v*scale;if(sx<-45||sy<-45||sx>map.clientWidth+45||sy>map.clientHeight+45)continue;var k=Math.floor(sx/37)+"/"+Math.floor(sy/37);if(taken.has(k))continue;taken.add(k);var button=document.createElement("button");button.textContent=focusedItem&&focusedApproximate?"🧭":categoryIcon(p);button.title=focusedItem&&focusedApproximate?"Ungefärligt sökområde: "+focusedItem.name:p.name;button.style.left=u+"px";button.style.top=v+"px";button.style.transform="translate(-50%,-100%) scale("+(1/scale)+")";button.dataset.index=n;button.addEventListener("click",(function(item){return function(e){e.stopPropagation();show(focusedItem||item)}})(p));pins.appendChild(button);shown++}E("status").textContent=focusedItem?(focusedApproximate?(shown?"1 ungefärligt sökområde · inga andra nålar":"Sökområde ej exakt markerat"):(shown?"1 vald nål · alla andra dolda":"Valt fynd saknar exakt kartnål")):(shown+" nålar synliga · "+records.length+" kartlagda platser")}
 const guides=Array.isArray(window.GREVEN_ATLAS_GUIDES)?window.GREVEN_ATLAS_GUIDES:[];
 const DONE_KEY='greven-atlas-completed-v1';
 function doneMap(){try{return JSON.parse(localStorage.getItem(DONE_KEY)||'{}')}catch(e){return {}}}
@@ -161,29 +164,31 @@ function areaForGuide(p){
 function focusLocation(p){
  E('detailCard').classList.add('hidden');
  E('galleryPanel').classList.add('hidden');
+ focusedItem=p;focusedMarker=null;focusedApproximate=false;E('showAllPins').hidden=false;
  if(Number.isFinite(Number(p.x))&&Number.isFinite(Number(p.y))&&p.x!=null&&p.y!=null){
+  focusedMarker=p;
   E('areaBanner').hidden=true;
   scale=Math.max(scale,Math.min(maxScale,5));
   x=map.clientWidth/2-p.x*10.24*scale;y=map.clientHeight/2-p.y*10.24*scale;
   transform();drawMap();
-  E('status').textContent='📍 Exakt nål: '+p.name;
   return;
  }
  const area=areaForGuide(p);
  const refs=area?records.filter(r=>norm(r.area||'').includes(norm(area))||norm(r.name||'').includes(norm(area))):[];
- const banner=E('areaBanner');
- banner.hidden=false;
+ const banner=E('areaBanner');banner.hidden=false;
  if(refs.length){
   const anchor=refs[0];
+  focusedMarker={...anchor,name:p.name,cat:p.cat||anchor.cat};
+  focusedApproximate=true;
   scale=Math.max(scale,3.8);x=map.clientWidth/2-anchor.x*10.24*scale;y=map.clientHeight/2-anchor.y*10.24*scale;
   transform();drawMap();
-  banner.textContent='🧭 SÖKOMRÅDE: '+area+'. Kartan är centrerad på en känd referenspunkt, INTE på bilens eller vapnets exakta plats. Följ guidens instruktioner för sista biten.';
-  E('status').textContent='Ungefärligt område: '+area;
+  banner.textContent='🧭 ENDAST SÖKOMRÅDE: '+area+'. Symbolen visar en referenspunkt i området, INTE bilens exakta position. Följ guiden för sista biten.';
  }else{
-  banner.textContent='📍 Exakt kartnål saknas för '+p.name+'. '+(area?'Känt område: '+area+'. ':'')+'Använd instruktionerna i guiden eller öppna dess källa.';
-  E('status').textContent='Platsen är ännu inte koordinatsatt';
+  drawPins();
+  banner.textContent='📍 Ingen verifierad position för '+p.name+'. '+(area?'Känt område: '+area+'. ':'')+'Inga nålar visas eftersom vi inte vill placera bilen fel.';
  }
 }
+
 function show(p){
  E('matches').classList.add('hidden');
  const done=!!doneMap()[p.id],isGuide=Array.isArray(p.steps);
@@ -247,6 +252,7 @@ function renderGallery(){
 }
 document.querySelectorAll('[data-library]').forEach(b=>b.onclick=()=>openLibrary(b.dataset.library));
 E('guideBtn').onclick=()=>openLibrary('Allt');
+E('showAllPins').onclick=()=>{clearFocus();E('showAllPins').hidden=true;E('status').textContent='Alla nålar visas igen'};
 
 function renderMatches(items){
  const root=E("matches"),q=E("query").value.trim();
@@ -269,13 +275,13 @@ function viewResults(){
 function zoom(f,px,py){px=px==null?map.clientWidth/2:px;py=py==null?map.clientHeight/2:py;var old=scale;scale=Math.max(minScale,Math.min(maxScale,scale*f));var k=scale/old;x=px-(px-x)*k;y=py-(py-y)*k;transform();drawMap()}
 function fit(){minScale=Math.min(map.clientWidth,map.clientHeight)/1024;scale=minScale;x=(map.clientWidth-1024*scale)/2;y=(map.clientHeight-1024*scale)/2;transform();drawMap()}
 function redrawCategories(){E("cats").innerHTML=types.map(function(t){return '<button data-type="'+t+'" class="'+(mode===t?"active":"")+'">'+emoji[t]+' '+t+'</button>'}).join("")}
-E("cats").addEventListener("click",function(e){var b=e.target.closest("[data-type]");if(!b)return;mode=b.dataset.type;redrawCategories();drawPins();renderMatches(results())});
+E("cats").addEventListener("click",function(e){var b=e.target.closest("[data-type]");if(!b)return;clearFocus();E("showAllPins").hidden=true;mode=b.dataset.type;redrawCategories();drawPins();renderMatches(results())});
 E("query").addEventListener("input",function(){drawPins();var r=results();E("status").textContent=r.length+" kartnålar · "+guideMatches(E("query").value).length+" guider";renderMatches(r)});
 E("find").addEventListener("click",viewResults);
 E("query").addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();viewResults()}});
 E("plus").addEventListener("click",function(){zoom(1.6)});
 E("minus").addEventListener("click",function(){zoom(1/1.6)});
-E("reset").addEventListener("click",fit);
+E("reset").addEventListener("click",function(){clearFocus();E("showAllPins").hidden=true;fit()});
 E("add").addEventListener("click",function(){add=!add;E("status").textContent=add?"Tryck på kartan där fyndet ligger":"Eget fynd avbrutet"});
 map.addEventListener("pointerdown",function(e){if(e.target.closest("button"))return;map.setPointerCapture(e.pointerId);pointerList.set(e.pointerId,{x:e.clientX,y:e.clientY});changed=false;if(pointerList.size===1)gesture={type:"pan",cx:e.clientX,cy:e.clientY,x:x,y:y};else if(pointerList.size===2){var a=Array.from(pointerList.values());gesture={type:"pinch",d:Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y),scale:scale,cx:(a[0].x+a[1].x)/2,cy:(a[0].y+a[1].y)/2,x:x,y:y};changed=true}});
 map.addEventListener("pointermove",function(e){if(!pointerList.has(e.pointerId))return;pointerList.set(e.pointerId,{x:e.clientX,y:e.clientY});if(!gesture)return;var rect=map.getBoundingClientRect();if(pointerList.size===2&&gesture.type==="pinch"){var a=Array.from(pointerList.values()),cx=(a[0].x+a[1].x)/2,cy=(a[0].y+a[1].y)/2;scale=Math.max(minScale,Math.min(maxScale,gesture.scale*Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y)/Math.max(1,gesture.d)));var k=scale/gesture.scale;x=cx-rect.left-(gesture.cx-rect.left-gesture.x)*k;y=cy-rect.top-(gesture.cy-rect.top-gesture.y)*k;transform();drawMap()}else if(pointerList.size===1&&gesture.type==="pan"){var dx=e.clientX-gesture.cx,dy=e.clientY-gesture.cy;if(Math.hypot(dx,dy)>5)changed=true;x=gesture.x+dx;y=gesture.y+dy;transform();drawMap()}});
