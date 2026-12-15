@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#102535"><title>Grevens GTA 6 · Fyndpunkt</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#0b1c2a;color:#fff;font-family:system-ui,-apple-system,Arial,sans-serif}
+button,a{font:inherit}button{cursor:pointer;border:0;border-radius:10px;padding:10px 12px;font-weight:800}a{color:#ffd39e}
+#map{position:fixed;inset:0;touch-action:none;overflow:hidden;background:#153449}
+#tilePlane{position:absolute;left:0;top:0;width:1024px;height:1024px;transform-origin:0 0;pointer-events:none}
+#tiles img{position:absolute;display:block;margin:0;padding:0;image-rendering:auto;user-select:none;-webkit-user-drag:none}
+#marker{position:absolute;z-index:5;pointer-events:auto;background:#ffe4a8;color:#182738;border:3px solid #fff;box-shadow:0 5px 16px #000b;border-radius:50%;width:48px;height:48px;display:grid;place-items:center;font-size:26px;transform:translate(-50%,-100%);padding:0}
+#marker:after{content:"";position:absolute;left:18px;top:42px;width:9px;height:13px;border-radius:0 0 7px 7px;background:#ffe4a8}
+header{position:fixed;top:0;left:0;right:0;z-index:10;padding:calc(10px + env(safe-area-inset-top)) 12px 10px;background:linear-gradient(#0b1c2af9,#0b1c2ad8 82%,transparent)}
+.headTop{display:flex;align-items:center;gap:8px;justify-content:space-between}
+.headTop button{background:#ffcc87;color:#1b2634;font-size:12px}
+h1{font-size:15px;line-height:1.3;margin:0;flex:1}
+#meta{font-size:11px;color:#d0dfeb;margin:7px 0 0;line-height:1.4}
+#status{font-size:11px;color:#ffd69f;margin-top:3px}
+#controls{position:fixed;right:10px;bottom:calc(160px + env(safe-area-inset-bottom));z-index:9;display:flex;flex-direction:column;gap:8px}
+#controls button{font-size:22px;width:46px;height:46px;color:#fff;background:#142b3deb;border:1px solid #91b4c6;border-radius:13px;padding:0}
+#info{position:fixed;bottom:calc(8px + env(safe-area-inset-bottom));left:8px;right:8px;z-index:10;background:#10293af3;border:1px solid #5b8294;border-radius:14px;padding:12px;box-shadow:0 5px 25px #0009}
+#info p{font-size:12px;line-height:1.42;margin:5px 0 9px;color:#d9e6ef}
+#info strong{font-size:13px}
+#info .actions{display:flex;gap:7px;flex-wrap:wrap}
+#info .actions a,#info .actions button{font-size:11px;text-align:center;text-decoration:none;color:#183044;border:0;border-radius:9px;background:#ffd39a;padding:9px}
+#info .actions a.secondary{background:#d8edf8}
+#credit{position:fixed;left:10px;bottom:calc(164px + env(safe-area-inset-bottom));z-index:8;font-size:10px;color:#fff;background:#102535e8;border-radius:8px;padding:7px}
+#credit a{color:#cbe5fd}
+#fail{position:fixed;left:10px;right:10px;top:35%;z-index:8;color:#fff;background:#3c2332f3;border:1px solid #e3a9b5;padding:16px;border-radius:12px;line-height:1.5;font-size:13px}
+[hidden]{display:none!important}
+</style></head>
+<body>
+<div id="map"><div id="tilePlane"><div id="tiles"></div></div><button id="marker" type="button" aria-label="Valt fynd">📍</button></div>
+<header><div class="headTop"><button id="back" type="button">◀ Biblioteket</button><h1 id="heading">Hittar fyndet…</h1></div><div id="meta">En enda nål · från spelkoordinat enligt kartkälla</div><div id="status">Laddar den detaljerade kartan…</div></header>
+<div id="controls"><button id="zoomIn" type="button" aria-label="Zooma in">+</button><button id="zoomOut" type="button" aria-label="Zooma ut">−</button><button id="center" type="button" aria-label="Centrera på fyndet">⌖</button><button id="all" type="button" aria-label="Visa hela kartan">⤢</button></div>
+<div id="credit">Karta: <a href="https://github.com/fbritoferreira/gta6" target="_blank" rel="noopener noreferrer">Open GTA 6 Map · CC BY 4.0</a><br>Grand Theft Auto VI © Rockstar Games</div>
+<div id="fail" hidden>Kartbilderna kunde inte laddas. Punkten och koordinaterna finns kvar här nedanför. Du kan också öppna källkartan via länken.</div>
+<div id="info"><strong id="name">Vald plats</strong><p id="description">En markerad position, hämtad från en extern spelkarta. Kontrollera gärna platsen i spelet.</p><div class="actions"><a id="source" class="secondary" target="_blank" rel="noopener noreferrer">🎯 Kartkälla</a><a id="youtube" target="_blank" rel="noopener noreferrer" hidden>▶ YouTube</a><button type="button" id="recenter">📍 Visa nålen</button></div></div>
+<script src="atlas-data.js?v=20"></script>
+<script>
+(function(){
+"use strict";
+const $=id=>document.getElementById(id);
+const guides=Array.isArray(window.GREVEN_ATLAS_GUIDES)?window.GREVEN_ATLAS_GUIDES:[];
+const params=new URLSearchParams(location.search);
+const selected=guides.find(g=>g.id===params.get("guide"));
+const data=selected?.mapExactReference;
+const valid=!!data&&Number.isFinite(data.x)&&Number.isFinite(data.y)&&data.x>=-16384&&data.x<=16384&&data.y>=-16384&&data.y<=16384;
+const BASE="https://fbritoferreira.github.io/gta6/tiles/day/";
+const W=1024, map=$("map"),plane=$("tilePlane"),tiles=$("tiles"),pin=$("marker");
+let scale=5,originX=0,originY=0,lastZ=-1,pointerList=new Map(),gesture=null,tileErrors=0;
+const point=valid?{x:(data.x+16384)/32,y:(16384-data.y)/32}:null;
+const icon={Bilar:"🏎️",Vapen:"🔫",Pengar:"💰",Hemligt:"🗝️"};
+function updateView(){
+ scale=Math.max(.24,Math.min(36,scale));
+ const ww=map.clientWidth,hh=map.clientHeight;
+ const pad=60;originX=Math.max(ww-W*scale-pad,Math.min(pad,originX));
+ originY=Math.max(hh-W*scale-pad,Math.min(pad,originY));
+ plane.style.transform="translate3d("+originX+"px,"+originY+"px,0) scale("+scale+")";
+ pin.style.left=(originX+point.x*scale)+"px";pin.style.top=(originY+point.y*scale)+"px";
+ drawTiles();
+}
+function center(s){if(Number.isFinite(s))scale=s;originX=map.clientWidth/2-point.x*scale;originY=map.clientHeight/2-point.y*scale;updateView()}
+function zoom(f,cx,cy){cx=cx??map.clientWidth/2;cy=cy??map.clientHeight/2;const old=scale;scale=Math.max(.24,Math.min(36,old*f));let k=scale/old;originX=cx-(cx-originX)*k;originY=cy-(cy-originY)*k;updateView()}
+function drawTiles(){
+ if(!point)return;
+ const z=Math.max(0,Math.min(5,Math.round(Math.log2(Math.max(.5,scale))))),tworld=256/(2**z),max=4*(2**z);
+ const left=Math.max(0,Math.floor((-originX/scale)/tworld)-1),right=Math.min(max-1,Math.ceil(((map.clientWidth-originX)/scale)/tworld)+1);
+ const top=Math.max(0,Math.floor((-originY/scale)/tworld)-1),bottom=Math.min(max-1,Math.ceil(((map.clientHeight-originY)/scale)/tworld)+1);
+ if(z!==lastZ){lastZ=z;tiles.replaceChildren();tileErrors=0}
+ const wanted=new Set();
+ for(let row=top;row<=bottom;row++)for(let col=left;col<=right;col++){
+  const id=z+"-"+row+"-"+col;wanted.add(id);
+  if(tiles.querySelector('[data-id="'+id+'"]'))continue;
+  const im=document.createElement("img");im.dataset.id=id;im.alt="";im.decoding="async";im.draggable=false;
+  im.style.width=tworld+"px";im.style.height=tworld+"px";im.style.left=col*tworld+"px";im.style.top=row*tworld+"px";
+  im.onload=()=>{$("status").textContent="Kartan laddad · detaljnivå "+(z+1)+"/6 · nyp för att zooma";$("fail").hidden=true};
+  im.onerror=()=>{tileErrors++;im.remove();if(tileErrors>3){$("fail").hidden=false;$("status").textContent="Kartbilder kunde inte hämtas";}};
+  im.src=BASE+z+"/"+z+","+row+","+col+".webp";
+  tiles.appendChild(im);
+ }
+ [...tiles.children].forEach(im=>{if(!wanted.has(im.dataset.id))im.remove()});
+}
+function safeExternal(url){return typeof url==="string"&&/^https:\/\/[^/?#]+\/[^#]*$/.test(url)?url:null}
+function initialize(){
+ if(!selected||!valid){$("heading").textContent="Fyndpunkt saknas";$("description").textContent="Den här guiden saknar användbar spelkoordinat. Gå tillbaka till biblioteket.";$("source").hidden=true;$("marker").hidden=true;$("status").textContent="Ingen koordinat";return}
+ $("heading").textContent=selected.name;
+ $("name").textContent=selected.name;
+ $("meta").textContent="X "+data.x+" · Y "+data.y+" · punkt från extern källa";
+ $("description").textContent=(data.meaning||"")+". Punkt enligt källkartans X/Y-system, inte kontrollerad i spelet. Endast detta fynd visas.";
+ pin.textContent=icon[selected.cat]||"📍";
+ const url=safeExternal(data.url);if(url)$("source").href=url;else $("source").hidden=true;
+ if(safeExternal(selected.video)){$("youtube").href=selected.video+(Number.isInteger(selected.videoStartSeconds)?"&t="+selected.videoStartSeconds+"s":"");$("youtube").hidden=false}
+ center(5);
+}
+$("back").onclick=()=>{location.href="atlas.html?v=20&guide="+encodeURIComponent(selected?.id||"")};
+$("zoomIn").onclick=()=>zoom(1.6);$("zoomOut").onclick=()=>zoom(1/1.6);$("center").onclick=$("recenter").onclick=()=>center(5);
+$("all").onclick=()=>center(.6);pin.onclick=()=>center(5);
+map.addEventListener("pointerdown",e=>{if(e.target.closest("button"))return;map.setPointerCapture(e.pointerId);pointerList.set(e.pointerId,{x:e.clientX,y:e.clientY});if(pointerList.size===1)gesture={kind:"pan",x:e.clientX,y:e.clientY,originX,originY};else if(pointerList.size===2){const ps=[...pointerList.values()];gesture={kind:"pinch",dist:Math.hypot(ps[0].x-ps[1].x,ps[0].y-ps[1].y),scale,originX,originY,midX:(ps[0].x+ps[1].x)/2,midY:(ps[0].y+ps[1].y)/2}}});
+map.addEventListener("pointermove",e=>{if(!pointerList.has(e.pointerId)||!gesture)return;pointerList.set(e.pointerId,{x:e.clientX,y:e.clientY});if(pointerList.size===1&&gesture.kind==="pan"){originX=gesture.originX+e.clientX-gesture.x;originY=gesture.originY+e.clientY-gesture.y;updateView()}else if(pointerList.size===2&&gesture.kind==="pinch"){const ps=[...pointerList.values()],dist=Math.hypot(ps[0].x-ps[1].x,ps[0].y-ps[1].y),next=Math.max(.24,Math.min(36,gesture.scale*dist/Math.max(1,gesture.dist))),r=map.getBoundingClientRect(),px=gesture.midX-r.left,py=gesture.midY-r.top,k=next/gesture.scale;scale=next;originX=px-(px-gesture.originX)*k+(ps[0].x+ps[1].x)/2-gesture.midX;originY=py-(py-gesture.originY)*k+(ps[0].y+ps[1].y)/2-gesture.midY;updateView()}});
+function release(e){pointerList.delete(e.pointerId);if(pointerList.size===1){const p=[...pointerList.values()][0];gesture={kind:"pan",x:p.x,y:p.y,originX,originY}}else if(!pointerList.size)gesture=null}
+map.addEventListener("pointerup",release);map.addEventListener("pointercancel",release);
+map.addEventListener("wheel",e=>{e.preventDefault();const r=map.getBoundingClientRect();zoom(e.deltaY<0?1.3:1/1.3,e.clientX-r.left,e.clientY-r.top)},{passive:false});
+window.addEventListener("resize",()=>{if(point)center(scale)});
+initialize();
+})();
+</script></body></html>
