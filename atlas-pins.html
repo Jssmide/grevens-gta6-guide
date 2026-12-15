@@ -33,7 +33,7 @@ header h1{font-size:16px;margin:0}header .sub{display:none}
 .galleryFilters button.active{background:#de78a8;color:#fff}
 .tools{flex-wrap:wrap}.tools button{padding:7px 9px;font-size:12px}
 .overlay{display:none}
-</style></head>
+.galleryItem{overflow:hidden}.galleryItem img{display:block;width:100%;height:100px;object-fit:cover;border-radius:8px;margin-bottom:8px}.galleryIcon{display:grid;place-items:center;height:98px;border-radius:8px;background:linear-gradient(125deg,#dce5f8,#f2d1e4);font-size:45px;margin-bottom:8px}.galleryList{gap:10px}.galleryList button{padding:10px}</style></head>
 <body><header><h1>🗺️ GREVEN'S <span>LEONIDA</span> <small>FYNDSKARTA · v8</small></h1><div class="sub">50 kartlagda platser · Svenska / English · 30 extra guider</div><div class="search"><input id="query" type="search" placeholder="Search: bil, car, pistol, gun, garage…"><button id="find" type="button">Sök</button></div><div class="cats" id="cats"></div><div id="matches" class="hidden"></div><div class="tools"><span id="status">Startar kartan…</span><button id="add" type="button">+ Eget fynd</button><button id="guideBtn" type="button">📖 Alla guider</button><button id="officialBtn" type="button">🛰️ Affischkartan</button></div><div class="error hidden" id="error"></div></header>
 <div id="map"><div id="plane"><div id="base"></div><div id="detail"></div><div id="pins"></div></div><div class="zoombox"><button id="plus" aria-label="Zooma in">＋</button><button id="minus" aria-label="Zooma ut">－</button><button id="reset" aria-label="Visa hela kartan">⤢</button></div><div class="overlay">Nyp med två fingrar • dra med ett finger • skarpa kartbilder laddas lokalt<br><span id="quality">Kartmotorn startar…</span></div></div>
 <div id="galleryPanel" class="galleryPanel hidden"></div><div id="detailCard"><h2>Tryck på en nål</h2><p>Kartmaterial © GTADB.ORG och bidragsgivare, CC BY 4.0. Communityrekonstruktion, inte Rockstars officiella karta.</p><a href="https://github.com/rolux/gtadb.org" target="_blank" rel="noopener">Licens och källa ↗</a></div>
@@ -139,7 +139,7 @@ function drawGallery(){
  E('galleryFilters').onclick=e=>{const b=e.target.closest('[data-filter]');if(!b)return;guideFilter=b.dataset.filter;drawGallery()};
  const list=guides.filter(p=>(guideFilter==='Allt'||p.cat===guideFilter)&&(p.chapter===0||p.chapter<=1));
  const root=E('galleryList');root.replaceChildren();
- for(const p of list){const b=document.createElement('button');const name=document.createElement('strong');name.textContent=categoryIcon(p)+' '+p.name;const info=document.createElement('small');info.textContent=p.level||p.cat;b.append(name,info);b.onclick=()=>{g.classList.add('hidden');show(p)};root.appendChild(b)}
+ for(const p of list){const b=document.createElement('button');b.className='galleryItem';if(p.image){const img=document.createElement('img');img.src=p.image;img.alt='Videobild: '+p.name;img.loading='lazy';img.onerror=()=>{img.style.display='none'};b.appendChild(img)}else{const cover=document.createElement('span');cover.className='galleryIcon';cover.textContent=categoryIcon(p);b.appendChild(cover)}const name=document.createElement('strong');name.textContent=p.name;const info=document.createElement('small');info.textContent=p.level||p.cat;b.append(name,info);b.onclick=()=>{g.classList.add('hidden');show(p)};root.appendChild(b)}
 }
 E('guideBtn').onclick=()=>{E('galleryPanel').classList.remove('hidden');drawGallery()};
 E('officialBtn').onclick=()=>{window.location.href='atlas.html?v=7'};
