@@ -114,6 +114,9 @@ html,body{height:100%;overflow:hidden}#viewport{position:fixed;inset:0;height:10
 .atlasUnknownPin:after{content:"?";transform:rotate(45deg);font-size:30px;font-weight:900;color:#fff}
 #atlasUnplaced strong,#atlasUnplaced small{background:#0b1c2bdc;padding:5px 9px;border-radius:9px}
 #atlasUnplaced strong{font-size:13px}#atlasUnplaced small{font-size:11px}
+
+.atlasApproxZone{position:absolute;background:rgba(251,187,78,.15);border:4px dashed #ffbb55;border-radius:17px;pointer-events:none;box-shadow:0 0 0 2px #142b3999,inset 0 0 40px #edaa4b22}
+.atlasApproxCaption{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:#14283ddf;color:#ffd69c;border:1px solid #ffc06d;border-radius:10px;padding:8px 11px;font-size:26px;font-weight:800;text-align:center;min-width:260px;max-width:95%}
 </style></head><body>
 <header><h1>🎮 GREVEN'S <strong>LEONIDA ATLAS</strong></h1>
 <p>Visa Rockstars officiella högupplösta karta direkt på iPhone. Du väljer bilden en gång; den sparas lokalt i din webbläsare, inte på vår server.</p>
@@ -176,11 +179,28 @@ async function restore(){
 function renderPins(){
  const layer=el('pinLayer');layer.replaceChildren();
  if(!w||!h||!showPins)return;
- const candidates=selectedGuide?getPins().filter(p=>p.guideId===selectedGuide.id||p.name===selectedGuide.name):getPins();
+ const existing=getPins();
+ const candidates=selectedGuide?existing.filter(p=>p.guideId===selectedGuide.id||p.name===selectedGuide.name):existing;
+ if(selectedGuide&&!candidates.length&&selectedGuide.mapSearchArea?.precision==='approximate-grid'){
+  const loc=selectedGuide.mapSearchArea;
+  // Approximate printed poster grid, NOT the in-game position of the item.
+  const region=document.createElement('div');region.className='atlasApproxZone';
+  const columns=loc.grid.includes('–')?2:1,boxWidth=w*columns/9,boxHeight=h/13;
+  region.style.left=(loc.x*w-boxWidth/2)+'px';region.style.top=(loc.y*h-boxHeight/2)+'px';
+  region.style.width=boxWidth+'px';region.style.height=boxHeight+'px';
+  const caption=document.createElement('div');caption.className='atlasApproxCaption';caption.textContent='🧭 Sökområde · '+loc.grid+' · ej exakt plats';region.appendChild(caption);
+  layer.appendChild(region);
+ }
  for(const p of candidates){
-  const b=document.createElement('button');b.type='button';b.textContent=ICON[p.category]||'📍';b.style.left=(p.x*w)+'px';b.style.top=(p.y*h)+'px';b.style.transform='translate(-50%,-100%) scale('+(1/scale)+')';b.title=p.name;b.setAttribute('aria-label',p.name);b.onclick=e=>{e.stopPropagation();selectPin(p.id)};layer.appendChild(b);
+  const b=document.createElement('button');b.type='button';b.textContent=ICON[p.category]||'📍';
+  b.style.left=(p.x*w)+'px';b.style.top=(p.y*h)+'px';
+  b.style.transform='translate(-50%,-100%) scale('+(1/scale)+')';
+  b.title=p.name;b.setAttribute('aria-label',p.name);
+  b.onclick=e=>{e.stopPropagation();selectPin(p.id)};
+  layer.appendChild(b);
  }
 }
+
 function focusPin(p){
  if(!w||!h)return;const r=vp.getBoundingClientRect();scale=Math.max(scale,min*5);tx=r.width/2-(p.x*w*scale);ty=r.height/2-(p.y*h*scale);paint();
 }
@@ -316,7 +336,7 @@ function atlasGuideCard(g){
  const title=document.createElement('h2');title.textContent=g.name;panel.appendChild(title);
  const intro=document.createElement('p');intro.textContent=g.info||'';panel.appendChild(intro);
  if(g.steps?.length){const list=document.createElement('ol');for(const step of g.steps){const li=document.createElement('li');li.textContent=step;list.appendChild(li)}panel.appendChild(list)}
- const warning=document.createElement('p');warning.className='atlasLocationNote';warning.textContent='Positionen är inte verifierad på Rockstars affisch. Kartan visar därför ingen påhittad exakt nål.';panel.appendChild(warning);
+ const warning=document.createElement('p');warning.className='atlasLocationNote';warning.textContent=g.mapSearchArea?.precision==='approximate-grid'?'🧭 Källorna anger kartområde '+g.mapSearchArea.grid+'. Områdesrutan är uppskattad från affischens rutnät; ingen exakt bilposition har verifierats.':'Positionen är inte verifierad på Rockstars affisch. Kartan visar därför ingen påhittad exakt nål.';panel.appendChild(warning);
  const row=document.createElement('div');row.className='actions';
  const find=document.createElement('button');find.type='button';find.textContent='📍 Hitta på skarpa kartan';find.className='primary';find.onclick=()=>atlasFind(g);row.appendChild(find);
  const close=document.createElement('button');close.type='button';close.textContent='◀ Tillbaka till bilder';close.onclick=()=>atlasGallery(g.cat);row.appendChild(close);
@@ -333,13 +353,13 @@ function atlasFind(g){
  const photo=atlasPhoto(g);top.appendChild(photo);
  const label=document.createElement('div');const title=document.createElement('strong');title.textContent=g.name;label.appendChild(title);
  const known=document.createElement('small');known.textContent='📍 '+(g.searchArea||g.area||'Exakt kartposition saknas');label.appendChild(known);top.appendChild(label);section.appendChild(top);
- const note=document.createElement('div');note.className='atlasSelectedNote';note.textContent='Det finns ännu ingen bekräftad position för fyndet. Frågetecknet på skärmen är INTE en kartnål – tryck på kartan där fyndet finns för att spara en riktig nål.';section.appendChild(note);
+ const note=document.createElement('div');note.className='atlasSelectedNote';note.textContent=g.mapSearchArea?.precision==='approximate-grid'?'🧭 Videoguider och platskällor pekar på '+g.mapSearchArea.grid+'. Den markerade rutan är ett ungefärligt sökområde på affischkartan, INTE en bekräftad position för bilen.':'Det finns ännu ingen bekräftad position för fyndet. Frågetecknet på skärmen är INTE en kartnål – tryck på kartan där fyndet finns för att spara en riktig nål.';section.appendChild(note);
  const buttons=document.createElement('div');buttons.className='actions';
  const details=document.createElement('button');details.type='button';details.textContent='📖 Instruktioner';details.onclick=()=>atlasGuideCard(g);buttons.appendChild(details);
  const manual=document.createElement('button');manual.type='button';manual.textContent='📍 Sätt nål på kartan';manual.onclick=()=>beginGuidePlacement(g);buttons.appendChild(manual);
  if(g.video&&/^https:\/\/www\.youtube\.com\/watch\?v=[\w-]{11}$/.test(g.video)){const video=document.createElement('a');video.href=g.video;video.target='_blank';video.rel='noopener noreferrer';video.className='atlasYoutubeLink';video.textContent='▶ YouTube';buttons.appendChild(video)}
  const back=document.createElement('button');back.type='button';back.textContent='✕ Stäng';back.onclick=()=>{selectedGuide=null;pinPlacementGuide=null;addPin=false;el('atlasUnplaced').hidden=true;section.hidden=true;renderPins()};buttons.appendChild(back);section.appendChild(buttons);
- if(w){fit();const own=getPins().find(p=>p.guideId===g.id||p.name===g.name);if(own){focusPin(own);known.textContent='✅ Din sparade nål på kartan';note.textContent='Den här nålen har du själv placerat. Alla andra är dolda.';el('atlasUnplaced').hidden=true}else{el('atlasUnplaced').hidden=false;}}else{el('atlasUnplaced').hidden=true;}
+ if(w){fit();const own=getPins().find(p=>p.guideId===g.id||p.name===g.name);if(own){focusPin(own);known.textContent='✅ Din sparade nål på kartan';note.textContent='Den här nålen har du själv placerat. Alla andra är dolda.';el('atlasUnplaced').hidden=true}else if(g.mapSearchArea?.precision==='approximate-grid'){const a=g.mapSearchArea;scale=Math.max(scale,Math.min(max,min*3));tx=vp.clientWidth/2-a.x*w*scale;ty=vp.clientHeight/2-a.y*h*scale;paint();known.textContent='🧭 Ungefärlig kartgrid '+a.grid;el('atlasUnplaced').hidden=true}else{el('atlasUnplaced').hidden=false;}}else{el('atlasUnplaced').hidden=true;}
  renderPins();
 }
 function beginGuidePlacement(g){
