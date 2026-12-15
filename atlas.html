@@ -117,7 +117,7 @@ html,body{height:100%;overflow:hidden}#viewport{position:fixed;inset:0;height:10
 
 .atlasApproxZone{position:absolute;background:rgba(251,187,78,.15);border:4px dashed #ffbb55;border-radius:17px;pointer-events:none;box-shadow:0 0 0 2px #142b3999,inset 0 0 40px #edaa4b22}
 .atlasApproxCaption{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:#14283ddf;color:#ffd69c;border:1px solid #ffc06d;border-radius:10px;padding:8px 11px;font-size:26px;font-weight:800;text-align:center;min-width:260px;max-width:95%}
-</style></head><body>
+.atlasEvidenceLink{display:inline-block;margin-top:8px;color:#ffcb90;font-size:12px;text-decoration:underline}</style></head><body>
 <header><h1>🎮 GREVEN'S <strong>LEONIDA ATLAS</strong></h1>
 <p>Visa Rockstars officiella högupplösta karta direkt på iPhone. Du väljer bilden en gång; den sparas lokalt i din webbläsare, inte på vår server.</p>
 <div class="actions">
@@ -178,7 +178,7 @@ async function restore(){
 }
 function renderPins(){
  const layer=el('pinLayer');layer.replaceChildren();
- if(!w||!h||!showPins)return;
+ if(!w||!h||(!showPins&&!selectedGuide))return;
  const existing=getPins();
  const candidates=selectedGuide?existing.filter(p=>p.guideId===selectedGuide.id||p.name===selectedGuide.name):existing;
  if(selectedGuide&&!candidates.length&&selectedGuide.mapSearchArea?.precision==='approximate-grid'){
@@ -354,6 +354,7 @@ function atlasFind(g){
  const label=document.createElement('div');const title=document.createElement('strong');title.textContent=g.name;label.appendChild(title);
  const known=document.createElement('small');known.textContent='📍 '+(g.searchArea||g.area||'Exakt kartposition saknas');label.appendChild(known);top.appendChild(label);section.appendChild(top);
  const note=document.createElement('div');note.className='atlasSelectedNote';note.textContent=g.mapSearchArea?.precision==='approximate-grid'?'🧭 Videoguider och platskällor pekar på '+g.mapSearchArea.grid+'. Den markerade rutan är ett ungefärligt sökområde på affischkartan, INTE en bekräftad position för bilen.':'Det finns ännu ingen bekräftad position för fyndet. Frågetecknet på skärmen är INTE en kartnål – tryck på kartan där fyndet finns för att spara en riktig nål.';section.appendChild(note);
+ if(g.id==='new-car-nova-manana-20261125'){const clip=document.createElement('a');clip.href='https://www.youtube.com/watch?v=9olcSfSvy1g&t=365s';clip.target='_blank';clip.rel='noopener noreferrer';clip.className='atlasEvidenceLink';clip.textContent='▶ Kolla videons kartsekvens vid 6:05';section.appendChild(clip)}
  const buttons=document.createElement('div');buttons.className='actions';
  const details=document.createElement('button');details.type='button';details.textContent='📖 Instruktioner';details.onclick=()=>atlasGuideCard(g);buttons.appendChild(details);
  const manual=document.createElement('button');manual.type='button';manual.textContent='📍 Sätt nål på kartan';manual.onclick=()=>beginGuidePlacement(g);buttons.appendChild(manual);
