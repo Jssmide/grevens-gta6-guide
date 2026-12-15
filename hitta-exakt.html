@@ -34,8 +34,8 @@ h1{font-size:15px;line-height:1.3;margin:0;flex:1}
 <div id="controls"><button id="zoomIn" type="button" aria-label="Zooma in">+</button><button id="zoomOut" type="button" aria-label="Zooma ut">−</button><button id="center" type="button" aria-label="Centrera på fyndet">⌖</button><button id="all" type="button" aria-label="Visa hela kartan">⤢</button></div>
 <div id="credit">Karta: <a href="https://github.com/fbritoferreira/gta6" target="_blank" rel="noopener noreferrer">Open GTA 6 Map · CC BY 4.0</a><br>Grand Theft Auto VI © Rockstar Games</div>
 <div id="fail" hidden>Kartbilderna kunde inte laddas. Punkten och koordinaterna finns kvar här nedanför. Du kan också öppna källkartan via länken.</div>
-<div id="info"><strong id="name">Vald plats</strong><p id="description">En markerad position, hämtad från en extern spelkarta. Kontrollera gärna platsen i spelet.</p><div class="actions"><a id="source" class="secondary" target="_blank" rel="noopener noreferrer">🎯 Kartkälla</a><a id="youtube" target="_blank" rel="noopener noreferrer" hidden>▶ YouTube</a><button type="button" id="recenter">📍 Visa nålen</button></div></div>
-<script src="atlas-data.js?v=20"></script>
+<div id="info"><strong id="name">Vald plats</strong><p id="description">En markerad position, hämtad från en extern spelkarta. Kontrollera gärna platsen i spelet.</p><div class="actions"><a id="source" class="secondary" target="_blank" rel="noopener noreferrer">🎯 Källkartans fyndpunkt</a><a id="youtube" target="_blank" rel="noopener noreferrer" hidden>▶ YouTube</a><button type="button" id="recenter">📍 Visa nålen</button></div></div>
+<script src="atlas-data.js?v=21"></script>
 <script>
 (function(){
 "use strict";
@@ -48,7 +48,7 @@ const valid=!!data&&Number.isFinite(data.x)&&Number.isFinite(data.y)&&data.x>=-1
 const BASE="https://fbritoferreira.github.io/gta6/tiles/day/";
 const W=1024, map=$("map"),plane=$("tilePlane"),tiles=$("tiles"),pin=$("marker");
 let scale=5,originX=0,originY=0,lastZ=-1,pointerList=new Map(),gesture=null,tileErrors=0;
-const point=valid?{x:(data.x+16384)/32,y:(16384-data.y)/32}:null;
+const point=valid?(Number.isFinite(data.mapUnits?.x)&&Number.isFinite(data.mapUnits?.y)?{x:data.mapUnits.x,y:data.mapUnits.y}:{x:(data.x+16384)/32,y:(16384-data.y)/32}):null;
 const icon={Bilar:"🏎️",Vapen:"🔫",Pengar:"💰",Hemligt:"🗝️"};
 function updateView(){
  scale=Math.max(.24,Math.min(36,scale));
